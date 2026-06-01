@@ -1,0 +1,691 @@
+import React, { useState, useEffect } from 'react';
+import { useParams, Link, useNavigate } from 'react-router-dom';
+import api from '../services/api';
+import {
+  Calendar,
+  MapPin,
+  Sparkles,
+  Loader2,
+  Trash2,
+  Plus,
+  Utensils,
+  Hotel,
+  ShieldCheck,
+  TrendingDown,
+  ChevronRight,
+  Save,
+  CheckCircle,
+  FileText,
+  AlertTriangle,
+  Sun,
+  Sunset,
+  Moon,
+  CloudSun,
+  Compass
+} from 'lucide-react';
+
+const ItineraryPlanner = () => {
+  const { id } = useParams();
+  const navigate = useNavigate();
+
+  // Core State
+  const [trip, setTrip] = useState(null);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState('');
+  
+  // Active states
+  const [activeDay, setActiveDay] = useState(1);
+  const [activeTab, setActiveTab] = useState('recommendations'); // recommendations, hostels, food, notes
+  
+  // Custom Activity Modal Form
+  const [isActivityModalOpen, setIsActivityModalOpen] = useState(false);
+  const [customActivity, setCustomActivity] = useState({
+    timeOfDay: 'Morning',
+    title: '',
+    description: '',
+    cost: '',
+    locationName: ''
+  });
+
+  // AI Generation Loader steps
+  const [isGenerating, setIsGenerating] = useState(false);
+  const [generationStep, setGenerationStep] = useState(0);
+  const steps = [
+    'Initiating Gemini AI Concierge...',
+    'Analyzing solo traveler safety algorithms...',
+    'Searching hostel directories matching budget constraints...',
+    'Cataloging local street food & cafes under ₹200...',
+    'Calculating AI Recommendation Scores...',
+    'Assembling Wanderlog plan canvas...'
+  ];
+
+  // Fetch Trip Details on Mount
+  const fetchTripDetails = async () => {
+    try {
+      const response = await api.get(`/api/trips/${id}`);
+      if (response.data.success) {
+        setTrip(response.data.trip);
+      }
+    } catch (err) {
+      console.error('[Planner] Error fetching trip:', err.message);
+      setError('Could not retrieve trip details. Make sure database server is running.');
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  useEffect(() => {
+    if (id) {
+      fetchTripDetails();
+    }
+  }, [id]);
+
+  // Stepper loop for AI generation loader
+  useEffect(() => {
+    let interval;
+    if (isGenerating) {
+      interval = setInterval(() => {
+        setGenerationStep((prev) => (prev < steps.length - 1 ? prev + 1 : prev));
+      }, 2000);
+    } else {
+      setGenerationStep(0);
+    }
+    return () => clearInterval(interval);
+  }, [isGenerating]);
+
+  // Trigger AI Generation Endpoint
+  const handleGenerateItinerary = async () => {
+    setIsGenerating(true);
+    try {
+      const response = await api.post(`/api/trips/${id}/generate`);
+      if (response.data.success) {
+        setTrip(response.data.trip);
+      }
+    } catch (err) {
+      alert(err.response?.data?.message || 'AI itinerary generation failed. Check server logs.');
+    } finally {
+      setIsGenerating(false);
+    }
+  };
+
+  // Modify Trip document & save to DB
+  const saveTripUpdates = async (updatedTrip) => {
+    try {
+      const response = await api.put(`/api/trips/${id}`, updatedTrip);
+      if (response.data.success) {
+        setTrip(response.data.trip);
+      }
+    } catch (err) {
+      console.error('[Planner] Failed to save trip updates:', err.message);
+      alert('Failed to save changes. Please try again.');
+    }
+  };
+
+  // Delete activity from timeline
+  const handleDeleteActivity = (dayIndex, actIndex) => {
+    const updatedItinerary = [...trip.itinerary];
+    updatedItinerary[dayIndex].activities.splice(actIndex, 1);
+    
+    const updatedTrip = { ...trip, itinerary: updatedItinerary };
+    setTrip(updatedTrip);
+    saveTripUpdates(updatedTrip);
+  };
+
+  // Add custom activity
+  const handleAddCustomActivity = (e) => {
+    e.preventDefault();
+    if (!customActivity.title) return;
+
+    const updatedItinerary = [...trip.itinerary];
+    const dayIndex = updatedItinerary.findIndex(d => d.dayNumber === activeDay);
+    
+    if (dayIndex !== -1) {
+      updatedItinerary[dayIndex].activities.push({
+        ...customActivity,
+        cost: Number(customActivity.cost) || 0,
+        coordinates: { lat: 0, lng: 0 } // Default blank coordinate
+      });
+
+      const updatedTrip = { ...trip, itinerary: updatedItinerary };
+      setTrip(updatedTrip);
+      saveTripUpdates(updatedTrip);
+
+      // Reset form
+      setCustomActivity({
+        timeOfDay: 'Morning',
+        title: '',
+        description: '',
+        cost: '',
+        locationName: ''
+      });
+      setIsActivityModalOpen(false);
+    }
+  };
+
+  // Save notes block on blur
+  const handleNotesBlur = (e) => {
+    const updatedTrip = { ...trip, notes: e.target.value };
+    saveTripUpdates(updatedTrip);
+  };
+
+  // Dynamic Date Formatter
+  const formatDate = (dateStr) => {
+    return new Date(dateStr).toLocaleDateString('en-US', { month: 'short', day: 'numeric' });
+  };
+
+  // Check if trip contains activities
+  const hasItinerary = trip && trip.itinerary && trip.itinerary.some(day => day.activities?.length > 0);
+
+  // loading view
+  if (loading) {
+    return (
+      <div className="h-screen w-full flex flex-col items-center justify-center gap-3 bg-brand-dark">
+        <Loader2 className="h-8 w-8 animate-spin text-brand-primary" />
+        <span className="text-xs text-brand-muted font-bold tracking-wider uppercase">Loading Trip Planner...</span>
+      </div>
+    );
+  }
+
+  if (error || !trip) {
+    return (
+      <div className="p-8 max-w-xl mx-auto space-y-6 text-center">
+        <div className="p-6 rounded-2xl bg-rose-500/10 border border-rose-500/20 text-rose-300">
+          <AlertTriangle className="h-10 w-10 mx-auto mb-4 text-rose-400" />
+          <h3 className="font-display font-bold">Planner Error</h3>
+          <p className="text-xs text-brand-muted mt-2">{error || 'Trip details not found.'}</p>
+        </div>
+        <Link to="/dashboard" className="inline-block px-5 py-2.5 rounded-xl bg-white/5 border border-white/10 text-xs font-semibold text-slate-300">
+          Return to Dashboard
+        </Link>
+      </div>
+    );
+  }
+
+  return (
+    <div className="relative min-h-screen">
+      
+      {/* AI GENERATING MULTI-STEP LOADER SCREEN */}
+      {isGenerating && (
+        <div className="fixed inset-0 z-50 flex flex-col items-center justify-center p-6 bg-brand-dark/90 backdrop-blur-lg">
+          <div className="max-w-md w-full text-center space-y-6 animate-pulse">
+            <div className="flex h-16 w-16 items-center justify-center rounded-2xl bg-gradient-to-tr from-brand-primary to-brand-accent text-brand-dark shadow-neon-glow mx-auto">
+              <Sparkles className="h-8 w-8 animate-spin-slow" />
+            </div>
+            
+            <h2 className="font-display font-extrabold text-2xl text-slate-100 tracking-wide">
+              Generating Custom Travel Intelligence
+            </h2>
+            
+            <div className="w-full bg-white/5 rounded-full h-1.5 overflow-hidden">
+              <div 
+                className="bg-brand-primary h-1.5 rounded-full transition-all duration-500" 
+                style={{ width: `${((generationStep + 1) / steps.length) * 100}%` }}
+              />
+            </div>
+            
+            <p className="text-brand-primary font-bold text-xs tracking-wider uppercase min-h-[20px]">
+              {steps[generationStep]}
+            </p>
+            <p className="text-[10px] text-slate-500">
+              Generating dynamic JSON schema matching budget and solo safety parameters...
+            </p>
+          </div>
+        </div>
+      )}
+
+      {/* TRIP METADATA FLOATING BAR */}
+      <div className="p-6 md:px-8 border-b border-white/5 bg-brand-dark/30 flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
+        <div>
+          <div className="flex items-center gap-2.5 text-xs text-brand-muted font-bold tracking-widest uppercase">
+            <Compass className="h-4 w-4 text-brand-primary" />
+            <span>Trip Planner Canvas</span>
+          </div>
+          <h1 className="font-display font-black text-2xl md:text-3xl text-slate-100 tracking-wide mt-1.5 flex items-center gap-2">
+            {trip.title}
+          </h1>
+          <div className="flex flex-wrap gap-x-4 gap-y-1.5 text-xs text-slate-400 font-semibold mt-2">
+            <span className="flex items-center gap-1.5">
+              <MapPin className="h-3.5 w-3.5 text-brand-primary" /> {trip.destination}
+            </span>
+            <span className="flex items-center gap-1.5">
+              <Calendar className="h-3.5 w-3.5 text-brand-accent" /> {formatDate(trip.startDate)} - {formatDate(trip.endDate)}
+            </span>
+            <span className="flex items-center gap-1.5">
+              <TrendingDown className="h-3.5 w-3.5 text-brand-secondary" /> Budget: ₹{trip.budget?.toLocaleString()}
+            </span>
+          </div>
+        </div>
+
+        {/* Generate / Regenerate AI Triggers */}
+        <div className="flex items-center gap-3">
+          <Link to="/dashboard" className="px-4 py-2 text-xs font-bold text-brand-muted hover:text-slate-200 transition-all">
+            Back to Dashboard
+          </Link>
+          <button
+            onClick={handleGenerateItinerary}
+            className="px-5 py-2.5 rounded-xl bg-gradient-to-tr from-brand-primary to-brand-secondary text-brand-dark font-extrabold text-xs tracking-wider uppercase hover:scale-105 active:scale-95 transition-all shadow-glass-glow flex items-center gap-2"
+          >
+            <Sparkles className="h-4 w-4 stroke-[3.0]" />
+            {hasItinerary ? 'Regenerate AI Plan' : 'Generate AI Itinerary'}
+          </button>
+        </div>
+      </div>
+
+      {/* ================= PLANNER UI WORKSPACE SPLIT CANVAS ================= */}
+      {!hasItinerary ? (
+        
+        // SETUP PRE-GENERATED EMPTY STATE CARD
+        <div className="p-8 max-w-2xl mx-auto py-20 text-center space-y-8 animate-fade-in">
+          <div className="p-8 rounded-3xl glass-panel relative overflow-hidden border border-brand-primary/10 bg-gradient-to-tr from-brand-dark to-brand-primary/5">
+            <div className="absolute top-0 right-0 h-40 w-40 rounded-full bg-brand-primary/5 blur-[80px]" />
+            <Sparkles className="h-12 w-12 text-brand-primary mx-auto mb-6 animate-pulse" />
+            
+            <h2 className="font-display font-extrabold text-2xl text-slate-100 tracking-wide leading-snug">
+              Unlock Your AI Solo Travel Plan
+            </h2>
+            <p className="text-brand-muted text-xs leading-relaxed mt-3 max-w-md mx-auto">
+              Our Gemini AI integration will instantly construct a high-fidelity schedule for you, featuring budget hostel lookups, local restaurants, safety advice, and crowd warnings.
+            </p>
+
+            <div className="grid grid-cols-2 gap-4 max-w-sm mx-auto text-left mt-8 p-4 rounded-xl bg-white/5 border border-white/5 text-[11px] font-bold text-slate-400 uppercase tracking-wide">
+              <div>
+                <span>Travel Style</span>
+                <div className="text-xs text-brand-primary mt-1">{trip.travelStyle}</div>
+              </div>
+              <div>
+                <span>Interests ({trip.interests?.length || 0})</span>
+                <div className="text-xs text-slate-300 mt-1 line-clamp-1">
+                  {trip.interests?.join(', ') || 'General'}
+                </div>
+              </div>
+            </div>
+
+            <button
+              onClick={handleGenerateItinerary}
+              className="mt-8 w-full max-w-sm px-6 py-4 rounded-xl bg-gradient-to-tr from-brand-primary to-brand-secondary text-brand-dark font-extrabold text-xs uppercase tracking-widest hover:scale-[1.01] active:scale-95 transition-all shadow-glass-glow flex items-center justify-center gap-2"
+            >
+              Generate Custom Itinerary
+              <Sparkles className="h-4.5 w-4.5 stroke-[2.5]" />
+            </button>
+          </div>
+        </div>
+
+      ) : (
+
+        // PRIMARY WANDERLOG TIMELINE SCREEN
+        <div className="grid lg:grid-cols-3 min-h-[calc(100vh-140px)]">
+          
+          {/* LEFT TIMELINE PANEL (Days & Activities) */}
+          <div className="lg:col-span-2 p-6 md:p-8 space-y-6 border-r border-white/5">
+            
+            {/* Day selector tabs */}
+            <div className="flex items-center gap-2 overflow-x-auto pb-2 border-b border-white/5">
+              {trip.itinerary.map((day) => (
+                <button
+                  key={day.dayNumber}
+                  onClick={() => setActiveDay(day.dayNumber)}
+                  className={`px-4.5 py-2.5 rounded-xl text-xs font-bold shrink-0 transition-all ${
+                    activeDay === day.dayNumber
+                      ? 'bg-gradient-to-tr from-brand-primary/20 to-brand-accent/15 border-2 border-brand-primary text-brand-primary shadow-glass-glow'
+                      : 'bg-white/5 border border-transparent text-brand-muted hover:text-slate-200'
+                  }`}
+                >
+                  Day {day.dayNumber}
+                  <span className="block text-[8px] font-medium text-slate-500 tracking-wider mt-0.5">
+                    {formatDate(day.date)}
+                  </span>
+                </button>
+              ))}
+            </div>
+
+            {/* Activities Timeline lists */}
+            <div className="space-y-4">
+              <div className="flex items-center justify-between">
+                <h2 className="font-display font-extrabold text-base text-slate-200 tracking-wide">
+                  Schedule (Day {activeDay})
+                </h2>
+                
+                {/* Add Custom Activity Trigger */}
+                <button
+                  onClick={() => setIsActivityModalOpen(true)}
+                  className="flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-white/5 border border-white/10 text-[10px] font-bold uppercase tracking-wider text-brand-primary hover:bg-white/10 transition-all"
+                >
+                  <Plus className="h-3.5 w-3.5" />
+                  Add Place
+                </button>
+              </div>
+
+              {/* Render timeline items */}
+              {(() => {
+                const dayPlan = trip.itinerary.find(d => d.dayNumber === activeDay);
+                const dayIndex = trip.itinerary.findIndex(d => d.dayNumber === activeDay);
+                
+                if (!dayPlan || dayPlan.activities?.length === 0) {
+                  return (
+                    <div className="p-12 rounded-2xl glass-panel text-center max-w-sm mx-auto flex flex-col items-center justify-center gap-3">
+                      <Calendar className="h-8 w-8 text-brand-primary/40" />
+                      <h4 className="text-xs font-bold text-slate-300">No activities scheduled for today</h4>
+                      <p className="text-[10px] text-brand-muted max-w-[200px]">Add custom spots manually or trigger the AI planner above.</p>
+                    </div>
+                  );
+                }
+
+                // Sorting activities based on TimeOfDay sequence: Morning, Afternoon, Evening, Night
+                const timeSequence = { Morning: 0, Afternoon: 1, Evening: 2, Night: 3 };
+                const sortedActivities = [...dayPlan.activities].sort((a, b) => timeSequence[a.timeOfDay] - timeSequence[b.timeOfDay]);
+
+                return (
+                  <div className="relative pl-6 border-l border-white/10 space-y-6 mt-4">
+                    {sortedActivities.map((act, actIndex) => {
+                      // Icon pickers
+                      const TimeIcon = act.timeOfDay === 'Morning' ? Sun : act.timeOfDay === 'Afternoon' ? CloudSun : act.timeOfDay === 'Evening' ? Sunset : Moon;
+                      return (
+                        <div key={act._id || actIndex} className="relative group animate-fade-in">
+                          
+                          {/* Timeline dot */}
+                          <div className="absolute -left-9 top-0.5 h-6 w-6 rounded-full bg-brand-dark border-2 border-brand-primary flex items-center justify-center shadow-glass-glow z-10">
+                            <TimeIcon className="h-3 w-3 text-brand-primary" />
+                          </div>
+
+                          {/* Activity Card */}
+                          <div className="p-5 rounded-2xl glass-panel relative overflow-hidden flex flex-col justify-between md:flex-row gap-4 border border-white/5 hover:border-brand-primary/20 transition-all">
+                            
+                            {/* Card Content */}
+                            <div className="space-y-2 flex-grow">
+                              <div className="flex items-center gap-2">
+                                <span className="text-[9px] font-bold px-2 py-0.5 rounded bg-brand-primary/10 text-brand-primary uppercase tracking-wider">
+                                  {act.timeOfDay}
+                                </span>
+                                {act.cost > 0 && (
+                                  <span className="text-[9px] font-bold px-2 py-0.5 rounded bg-amber-500/10 text-amber-300 uppercase tracking-wider">
+                                    ₹{act.cost}
+                                  </span>
+                                )}
+                              </div>
+
+                              <h4 className="font-display font-extrabold text-sm text-slate-100">{act.title}</h4>
+                              
+                              <p className="text-[11px] text-slate-400 leading-relaxed font-semibold">
+                                {act.description}
+                              </p>
+
+                              {act.locationName && (
+                                <div className="inline-flex items-center gap-1 text-[10px] text-slate-500 font-bold uppercase tracking-wider mt-2">
+                                  <MapPin className="h-3 w-3 text-slate-500 shrink-0" />
+                                  <span>{act.locationName}</span>
+                                </div>
+                              )}
+                            </div>
+
+                            {/* Card Action Remove */}
+                            <div className="flex items-center justify-end shrink-0">
+                              <button
+                                onClick={() => handleDeleteActivity(dayIndex, actIndex)}
+                                className="p-2 rounded-lg border border-transparent hover:border-rose-500/20 hover:bg-rose-500/10 text-brand-muted hover:text-rose-400 transition-all"
+                                title="Remove activity"
+                              >
+                                <Trash2 className="h-4 w-4" />
+                              </button>
+                            </div>
+
+                          </div>
+                        </div>
+                      );
+                    })}
+                  </div>
+                );
+              })()}
+            </div>
+          </div>
+
+          {/* RIGHT ASSISTANT SIDEBAR (AI suggestions, Hostels, Food, Notes) */}
+          <div className="p-6 md:p-8 space-y-6 bg-brand-dark/20 flex flex-col h-full justify-between border-t lg:border-t-0 border-white/5">
+            
+            <div className="space-y-6 flex-grow">
+              
+              {/* Tab headers */}
+              <div className="grid grid-cols-4 gap-1 p-1 rounded-xl bg-white/5 border border-white/5">
+                {[
+                  { id: 'recommendations', label: 'AI Recommend', icon: Sparkles },
+                  { id: 'hostels', label: 'Hostels', icon: Hotel },
+                  { id: 'food', label: 'Food Spot', icon: Utensils },
+                  { id: 'notes', label: 'Trip Notes', icon: FileText }
+                ].map((tab) => (
+                  <button
+                    key={tab.id}
+                    onClick={() => setActiveTab(tab.id)}
+                    className={`py-2 rounded-lg text-[9px] font-bold uppercase tracking-wider flex flex-col items-center gap-1 transition-all ${
+                      activeTab === tab.id
+                        ? 'bg-gradient-to-tr from-brand-primary to-brand-accent text-brand-dark shadow-glass-glow'
+                        : 'text-brand-muted hover:text-slate-300'
+                    }`}
+                  >
+                    <tab.icon className="h-3.5 w-3.5" />
+                    <span className="hidden sm:inline-block">{tab.label.split(' ')[0]}</span>
+                  </button>
+                ))}
+              </div>
+
+              {/* ================= TAB 1: AI RECOMMENDATIONS ================= */}
+              {activeTab === 'recommendations' && (
+                <div className="space-y-4 animate-fade-in">
+                  <div className="flex items-center justify-between border-b border-white/5 pb-2">
+                    <span className="text-[10px] font-bold text-brand-muted uppercase tracking-widest">
+                      Gemini savings optimizations
+                    </span>
+                  </div>
+
+                  {trip.aiRecommendations?.map((rec, rIdx) => (
+                    <div key={rIdx} className="p-4 rounded-xl glass-panel relative overflow-hidden border border-white/5 space-y-2">
+                      <div className="absolute top-0 right-0 h-10 w-10 bg-brand-accent/5 rounded-full blur-md" />
+                      <div className="flex items-center justify-between">
+                        <span className="text-[8px] font-bold px-2 py-0.5 rounded bg-brand-accent/10 text-brand-accent uppercase tracking-wider">
+                          Match Score: {rec.recommendationScore}%
+                        </span>
+                        {rec.savings > 0 && (
+                          <span className="text-[9px] font-bold text-brand-secondary">
+                            Est. Save: ₹{rec.savings}
+                          </span>
+                        )}
+                      </div>
+                      <h4 className="font-display font-extrabold text-xs text-slate-200">{rec.title}</h4>
+                      <p className="text-[10px] text-slate-400 leading-relaxed font-semibold">{rec.description}</p>
+                    </div>
+                  ))}
+                </div>
+              )}
+
+              {/* ================= TAB 2: SUGGESTED HOSTELS ================= */}
+              {activeTab === 'hostels' && (
+                <div className="space-y-4 animate-fade-in">
+                  <div className="flex items-center justify-between border-b border-white/5 pb-2">
+                    <span className="text-[10px] font-bold text-brand-muted uppercase tracking-widest">
+                      Solo safety hostels
+                    </span>
+                  </div>
+
+                  {trip.hotels?.map((hostel, hIdx) => (
+                    <div key={hIdx} className="p-4 rounded-xl glass-panel border border-white/5 space-y-2">
+                      <div className="flex justify-between items-start">
+                        <h4 className="font-display font-extrabold text-xs text-slate-200 line-clamp-1">{hostel.name}</h4>
+                        <span className="text-[9px] font-bold text-brand-secondary">₹{hostel.pricePerNight}/n</span>
+                      </div>
+
+                      <div className="flex items-center gap-3 text-[9px] font-bold uppercase tracking-wider">
+                        <span className="text-slate-400">Rating: {hostel.rating} ★</span>
+                        <span className="text-brand-primary flex items-center gap-0.5">
+                          <ShieldCheck className="h-3 w-3" /> Safety: {hostel.safetyScore}%
+                        </span>
+                      </div>
+                      
+                      <p className="text-[10px] text-slate-400 leading-relaxed mt-1 font-semibold">{hostel.notes}</p>
+                    </div>
+                  ))}
+                </div>
+              )}
+
+              {/* ================= TAB 3: LOCAL FOOD SPOTS ================= */}
+              {activeTab === 'food' && (
+                <div className="space-y-4 animate-fade-in">
+                  <div className="flex items-center justify-between border-b border-white/5 pb-2">
+                    <span className="text-[10px] font-bold text-brand-muted uppercase tracking-widest">
+                      local budget dining
+                    </span>
+                  </div>
+
+                  {trip.restaurants?.map((rest, fIdx) => (
+                    <div key={fIdx} className="p-4 rounded-xl glass-panel border border-white/5 space-y-2">
+                      <div className="flex justify-between items-start">
+                        <h4 className="font-display font-extrabold text-xs text-slate-200 line-clamp-1">{rest.name}</h4>
+                        <span className="text-[9px] font-bold text-amber-400">{rest.priceTier}</span>
+                      </div>
+
+                      <div className="flex items-center gap-3 text-[9px] font-bold uppercase tracking-wider">
+                        <span className="text-slate-400">Rating: {rest.rating} ★</span>
+                        <span className="text-brand-primary">{rest.cuisine}</span>
+                      </div>
+
+                      <p className="text-[10px] text-slate-400 leading-relaxed font-semibold">{rest.notes}</p>
+                    </div>
+                  ))}
+                </div>
+              )}
+
+              {/* ================= TAB 4: WANDERLOG MARKDOWN NOTES ================= */}
+              {activeTab === 'notes' && (
+                <div className="space-y-4 animate-fade-in flex flex-col h-full min-h-[300px]">
+                  <div className="flex items-center justify-between border-b border-white/5 pb-2">
+                    <span className="text-[10px] font-bold text-brand-muted uppercase tracking-widest">
+                      Markdown Notes (Autosaved)
+                    </span>
+                  </div>
+
+                  <textarea
+                    defaultValue={trip.notes || ''}
+                    onBlur={handleNotesBlur}
+                    placeholder="Type notes, restaurant links, local bus route guides, scooter contact info..."
+                    className="w-full flex-grow p-4 rounded-xl bg-brand-dark/40 border border-white/5 text-slate-200 text-xs focus:outline-none focus:border-brand-primary/40 focus:ring-1 focus:ring-brand-primary/20 placeholder-slate-600 resize-none min-h-[250px]"
+                  />
+                  <div className="text-[9px] text-slate-500 font-bold uppercase tracking-wider text-right flex items-center justify-end gap-1.5">
+                    <Save className="h-3.5 w-3.5" />
+                    <span>Focus out to trigger save</span>
+                  </div>
+                </div>
+              )}
+
+            </div>
+          </div>
+
+        </div>
+      )}
+
+      {/* ================= ADD CUSTOM TIMELINE ACTIVITY DIALOG MODAL ================= */}
+      {isActivityModalOpen && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-6 bg-brand-dark/70 backdrop-blur-md">
+          <div className="w-full max-w-md rounded-2xl glass-panel p-8 shadow-glass border-neon-glow animate-fade-in relative z-50">
+            
+            <h3 className="font-display font-extrabold text-base text-slate-100 flex items-center gap-2 mb-2">
+              Add Place to Day {activeDay} Timeline <MapPin className="h-4.5 w-4.5 text-brand-primary" />
+            </h3>
+            <p className="text-xs text-brand-muted mb-6">Manually append customized itineraries to your travel planner.</p>
+
+            <form onSubmit={handleAddCustomActivity} className="space-y-4">
+              
+              {/* Time of day */}
+              <div className="flex flex-col gap-1.5">
+                <label className="text-[9px] font-bold text-slate-400 uppercase tracking-wider">Time of Day</label>
+                <div className="grid grid-cols-4 gap-1.5">
+                  {['Morning', 'Afternoon', 'Evening', 'Night'].map((time) => (
+                    <button
+                      key={time}
+                      type="button"
+                      onClick={() => setCustomActivity({ ...customActivity, timeOfDay: time })}
+                      className={`py-2 rounded-lg text-[9px] font-bold uppercase tracking-wider transition-all border ${
+                        customActivity.timeOfDay === time
+                          ? 'border-brand-primary bg-brand-primary/10 text-brand-primary'
+                          : 'border-white/5 bg-white/5 text-brand-muted hover:text-slate-200'
+                      }`}
+                    >
+                      {time}
+                    </button>
+                  ))}
+                </div>
+              </div>
+
+              {/* Title */}
+              <div className="flex flex-col gap-1.5">
+                <label className="text-[9px] font-bold text-slate-400 uppercase tracking-wider">Place Name / Activity</label>
+                <input
+                  type="text"
+                  placeholder="e.g. Lunch at Mum's Kitchen"
+                  value={customActivity.title}
+                  onChange={(e) => setCustomActivity({ ...customActivity, title: e.target.value })}
+                  className="w-full glass-input text-xs"
+                  required
+                />
+              </div>
+
+              {/* Location */}
+              <div className="flex flex-col gap-1.5">
+                <label className="text-[9px] font-bold text-slate-400 uppercase tracking-wider">Address / Area</label>
+                <input
+                  type="text"
+                  placeholder="e.g. Panaji, North Goa"
+                  value={customActivity.locationName}
+                  onChange={(e) => setCustomActivity({ ...customActivity, locationName: e.target.value })}
+                  className="w-full glass-input text-xs"
+                />
+              </div>
+
+              {/* Cost and description flex row */}
+              <div className="grid grid-cols-3 gap-4">
+                <div className="col-span-1 flex flex-col gap-1.5">
+                  <label className="text-[9px] font-bold text-slate-400 uppercase tracking-wider">Cost (₹)</label>
+                  <input
+                    type="number"
+                    min="0"
+                    placeholder="0"
+                    value={customActivity.cost}
+                    onChange={(e) => setCustomActivity({ ...customActivity, cost: e.target.value })}
+                    className="w-full glass-input text-xs"
+                  />
+                </div>
+                <div className="col-span-2 flex flex-col gap-1.5">
+                  <label className="text-[9px] font-bold text-slate-400 uppercase tracking-wider">Description / Tips</label>
+                  <input
+                    type="text"
+                    placeholder="e.g. Highly safe, busy, try local fish curry."
+                    value={customActivity.description}
+                    onChange={(e) => setCustomActivity({ ...customActivity, description: e.target.value })}
+                    className="w-full glass-input text-xs"
+                  />
+                </div>
+              </div>
+
+              {/* Action Buttons */}
+              <div className="flex justify-end gap-3 mt-6 border-t border-white/5 pt-4">
+                <button
+                  type="button"
+                  onClick={() => setIsActivityModalOpen(false)}
+                  className="px-5 py-2 rounded-xl border border-white/10 hover:bg-white/5 text-slate-400 font-semibold text-xs transition-all"
+                >
+                  Cancel
+                </button>
+                <button
+                  type="submit"
+                  className="px-6 py-2 rounded-xl bg-gradient-to-tr from-brand-primary to-brand-secondary text-brand-dark font-extrabold text-xs uppercase tracking-wider transition-all"
+                >
+                  Add Place
+                </button>
+              </div>
+
+            </form>
+          </div>
+        </div>
+      )}
+
+    </div>
+  );
+};
+
+export default ItineraryPlanner;
