@@ -1,6 +1,6 @@
 # SoloTravel AI — Your Personal AI Travel Companion
 
-SoloTravel AI is a premium, startup-quality MERN stack application designed specifically for solo budget travelers. Positioned as **Wanderlog + Gemini AI + Solo Travel Intelligence**, it combines rich planning utilities with deep artificial intelligence recommendation engines, budget optimizations, area safety scores, crowd forecasts, and memory journal logging.
+SoloTravel AI is a premium, startup-quality MERN stack application designed specifically for solo budget travelers. Positioned as **Travel Intelligence**, it combines rich planning utilities with deep artificial intelligence recommendation engines, budget optimizations, area safety scores, crowd forecasts, and memory journal logging.
 
 Unlike traditional tourism boards, SoloTravel AI uses a highly **trip-centric database schema**, binding day schedules, expenses, weather, and hostel discoveries directly into a single traveler's `Trip` document.
 
