@@ -6,6 +6,16 @@ const ActivitySchema = new mongoose.Schema({
     enum: ['Morning', 'Afternoon', 'Evening', 'Night'],
     required: true
   },
+
+  startTime: {
+  type: String,
+  default: ""
+},
+
+endTime: {
+  type: String,
+  default: ""
+},
   title: {
     type: String,
     required: true,

@@ -1,0 +1,102 @@
+[
+  {
+    "name": "Generator Berlin Mitte",
+    "pricePerNight": 2800,
+    "rating": 4.3,
+    "safetyScore": 88,
+    "notes": "Popular budget hostel near Alexanderplatz with social events and coworking spaces.",
+    "category": "Budget",
+    "image": "https://images.unsplash.com/photo-1566073771259-6a8506099945",
+    "link": "https://staygenerator.com"
+  },
+  {
+    "name": "St Christopher's Inn Berlin",
+    "pricePerNight": 3200,
+    "rating": 4.4,
+    "safetyScore": 89,
+    "notes": "Budget-friendly stay near Alexanderplatz with lively atmosphere.",
+    "category": "Budget",
+    "image": "https://images.unsplash.com/photo-1551882547-ff40c63fe5fa",
+    "link": "https://www.st-christophers.co.uk"
+  },
+  {
+    "name": "a&o Berlin Hauptbahnhof",
+    "pricePerNight": 2600,
+    "rating": 4.2,
+    "safetyScore": 87,
+    "notes": "Affordable accommodation close to Berlin Central Station.",
+    "category": "Budget",
+    "image": "https://images.unsplash.com/photo-1445019980597-93fa8acb246c",
+    "link": "https://www.aohostels.com"
+  },
+  {
+    "name": "MEININGER Hotel Berlin East Side Gallery",
+    "pricePerNight": 3900,
+    "rating": 4.4,
+    "safetyScore": 90,
+    "notes": "Modern budget hotel near East Side Gallery and public transport.",
+    "category": "Budget",
+    "image": "https://images.unsplash.com/photo-1522708323590-d24dbb6b0267",
+    "link": "https://www.meininger-hotels.com"
+  },
+  {
+    "name": "Circus Hostel Berlin",
+    "pricePerNight": 4200,
+    "rating": 4.6,
+    "safetyScore": 91,
+    "notes": "Award-winning hostel in Berlin Mitte with excellent safety and location.",
+    "category": "Budget",
+    "image": "https://images.unsplash.com/photo-1512918728675-ed5a9ecdebfd",
+    "link": "https://www.circus-berlin.de"
+  },
+  {
+    "name": "Motel One Berlin Alexanderplatz",
+    "pricePerNight": 6900,
+    "rating": 4.5,
+    "safetyScore": 93,
+    "notes": "Stylish mid-range hotel with excellent city-center access.",
+    "category": "Mid-Range",
+    "image": "https://images.unsplash.com/photo-1564501049412-61c2a3083791",
+    "link": "https://www.motel-one.com"
+  },
+  {
+    "name": "Hotel AMANO Grand Central",
+    "pricePerNight": 8500,
+    "rating": 4.5,
+    "safetyScore": 94,
+    "notes": "Modern design hotel near Berlin Hauptbahnhof.",
+    "category": "Mid-Range",
+    "image": "https://images.unsplash.com/photo-1582719508461-905c673771fd",
+    "link": "https://www.amanogroup.de"
+  },
+  {
+    "name": "Leonardo Hotel Berlin Mitte",
+    "pricePerNight": 9200,
+    "rating": 4.4,
+    "safetyScore": 93,
+    "notes": "Comfortable stay close to Museum Island and Friedrichstrasse.",
+    "category": "Mid-Range",
+    "image": "https://images.unsplash.com/photo-1522798514-97ceb8c4f1c8",
+    "link": "https://www.leonardo-hotels.com"
+  },
+  {
+    "name": "NH Collection Berlin Mitte",
+    "pricePerNight": 11800,
+    "rating": 4.6,
+    "safetyScore": 95,
+    "notes": "Premium mid-range hotel near Berlin's historic center.",
+    "category": "Mid-Range",
+    "image": "https://images.unsplash.com/photo-1542314831-068cd1dbfeeb",
+    "link": "https://www.nh-hotels.com"
+  },
+  {
+    "name": "Hotel Adlon Kempinski Berlin",
+    "pricePerNight": 42000,
+    "rating": 4.9,
+    "safetyScore": 99,
+    "notes": "Iconic luxury hotel beside Brandenburg Gate.",
+    "category": "Luxury",
+    "image": "https://images.unsplash.com/photo-1578683010236-d716f9a3f461",
+    "link": "https://www.kempinski.com"
+  }
+]

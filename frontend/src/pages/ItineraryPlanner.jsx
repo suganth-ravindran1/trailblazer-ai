@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { useParams, Link, useNavigate } from 'react-router-dom';
 import api from '../services/api';
+import { getHotels } from "../services/hotelService";
 import {
   Calendar,
   MapPin,
@@ -36,9 +37,14 @@ const ItineraryPlanner = () => {
   // Active states
   const [activeDay, setActiveDay] = useState(1);
   const [activeTab, setActiveTab] = useState('recommendations'); // recommendations, hostels, food, notes
-  
+   const [hotels, setHotels] = useState([]);
+
+   useEffect(() => {
+  console.log("HOTELS STATE:", hotels);
+}, [hotels]);
   // Custom Activity Modal Form
   const [isActivityModalOpen, setIsActivityModalOpen] = useState(false);
+ 
   const [customActivity, setCustomActivity] = useState({
     timeOfDay: 'Morning',
     title: '',
@@ -64,8 +70,24 @@ const ItineraryPlanner = () => {
     try {
       const response = await api.get(`/api/trips/${id}`);
       if (response.data.success) {
-        setTrip(response.data.trip);
-      }
+
+  const tripData = response.data.trip;
+
+  setTrip(tripData);
+
+  try {
+    const destination =
+      tripData.destination?.split(",")[0]?.trim() || "";
+const hotelData = await getHotels(destination);
+
+console.log("API RETURNED:", hotelData);
+
+setHotels(hotelData);
+
+  } catch (hotelError) {
+    console.log("Hotel fetch failed:", hotelError);
+  }
+}
     } catch (err) {
       console.error('[Planner] Error fetching trip:', err.message);
       setError('Could not retrieve trip details. Make sure database server is running.');
@@ -178,6 +200,7 @@ const ItineraryPlanner = () => {
 
   // loading view
   if (loading) {
+    console.log("Hotels:", hotels);
     return (
       <div className="h-screen w-full flex flex-col items-center justify-center gap-3 bg-brand-dark">
         <Loader2 className="h-8 w-8 animate-spin text-brand-primary" />
@@ -409,6 +432,18 @@ const ItineraryPlanner = () => {
                                 {act.description}
                               </p>
 
+                              <div className="mt-3">
+  <a
+    href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(act.title)}`}
+    target="_blank"
+    rel="noopener noreferrer"
+    className="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-brand-primary/10 border border-brand-primary/20 text-brand-primary text-[10px] font-bold hover:bg-brand-primary/20 transition-all"
+  >
+    <MapPin className="h-3 w-3" />
+    View on Map
+  </a>
+</div>
+
                               {act.locationName && (
                                 <div className="inline-flex items-center gap-1 text-[10px] text-slate-500 font-bold uppercase tracking-wider mt-2">
                                   <MapPin className="h-3 w-3 text-slate-500 shrink-0" />
@@ -504,12 +539,23 @@ const ItineraryPlanner = () => {
                     </span>
                   </div>
 
-                  {trip.hotels?.map((hostel, hIdx) => (
+                 {hotels?.map((hostel, hIdx) => (
                     <div key={hIdx} className="p-4 rounded-xl glass-panel border border-white/5 space-y-2">
-                      <div className="flex justify-between items-start">
-                        <h4 className="font-display font-extrabold text-xs text-slate-200 line-clamp-1">{hostel.name}</h4>
-                        <span className="text-[9px] font-bold text-brand-secondary">₹{hostel.pricePerNight}/n</span>
-                      </div>
+                 <img
+  src={hostel.image}
+  alt={hostel.name}
+  className="w-full h-28 object-cover rounded-lg mb-2"
+/>
+
+<div className="flex justify-between items-start">
+  <h4 className="font-display font-extrabold text-xs text-slate-200">
+    {hostel.name}
+  </h4>
+
+  <span className="text-[9px] font-bold text-brand-secondary">
+    ₹{hostel.pricePerNight}/n
+  </span>
+</div>
 
                       <div className="flex items-center gap-3 text-[9px] font-bold uppercase tracking-wider">
                         <span className="text-slate-400">Rating: {hostel.rating} ★</span>
@@ -519,6 +565,39 @@ const ItineraryPlanner = () => {
                       </div>
                       
                       <p className="text-[10px] text-slate-400 leading-relaxed mt-1 font-semibold">{hostel.notes}</p>
+  <button
+  onClick={() => {
+    const alreadySaved = (trip.hotels || []).some(
+  h => h.name === hostel.name
+);
+
+if (alreadySaved) {
+  alert("Hotel already saved!");
+  return;
+}
+
+const updatedTrip = {
+  ...trip,
+  hotels: [...(trip.hotels || []), hostel]
+};
+
+saveTripUpdates(updatedTrip);
+  }}
+  className="mt-2 px-3 py-1.5 rounded-lg bg-brand-primary/10 border border-brand-primary/20 text-brand-primary text-[10px] font-bold hover:bg-brand-primary/20 transition-all"
+>
+  ❤️ Save Stay
+</button>
+
+<a
+  href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(hostel.name + " " + trip.destination)}
+`}
+  target="_blank"
+  rel="noopener noreferrer"
+  className="ml-2 px-3 py-1.5 rounded-lg bg-cyan-500/10 border border-cyan-500/20 text-cyan-400 text-[10px] font-bold hover:bg-cyan-500/20 transition-all inline-flex items-center gap-1"
+>
+  📍 Hotel Map
+</a>
+                    
                     </div>
                   ))}
                 </div>

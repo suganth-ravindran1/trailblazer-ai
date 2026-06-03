@@ -1,4 +1,4 @@
-const { GoogleGenAI } = require('@google/generative-ai');
+
 
 /**
  * Service to interface with Google Gemini AI API.
@@ -12,12 +12,7 @@ const generateItineraryAI = async (tripData) => {
   const eDate = new Date(endDate);
   const diffDays = Math.ceil(Math.abs(eDate - sDate) / (1000 * 60 * 60 * 24)) + 1;
 
-  const apiKey = process.env.GEMINI_API_KEY;
-
-  if (!apiKey) {
-    console.warn('[Gemini Service] GEMINI_API_KEY is not configured. Running high-fidelity local fallback planner.');
-    return generateFallbackItinerary(destination, budget, diffDays, travelStyle, interests, sDate);
-  }
+  // Using local Ollama. No Gemini API key required.
 
   try {
     // Initialize the Gemini AI client
@@ -25,103 +20,273 @@ const generateItineraryAI = async (tripData) => {
     // Let's implement a direct HTTP POST request to the Gemini API endpoint.
     // This is 100% resilient and avoids any local SDK version mismatch issues!
     const axios = require('axios');
-    const model = 'gemini-1.5-flash'; // Optimized for speed and JSON structure
-    const url = `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${apiKey}`;
+    const models = await axios.get(
+  "https://openrouter.ai/api/v1/models"
+);
 
-    const prompt = `You are SoloTravel AI, an elite AI travel concierge specializing in budget-friendly, safe, and personalized plans for solo travelers.
-Generate a structured trip-centric travel plan for a solo traveler with these details:
-- Destination: ${destination}
-- Budget: ₹${budget}
-- Travel Style: ${travelStyle}
-- Interests: ${interests.join(', ') || 'Exploration'}
-- Duration: ${diffDays} days (starting ${sDate.toDateString()})
+console.log(
+  models.data.data
+    .filter(m =>
+      m.id.toLowerCase().includes("gemma")
+    )
+    .map(m => m.id)
+);
+    const OPENROUTER_API_KEY = process.env.OPENROUTER_API_KEY;
+   
 
-Respond strictly with a valid JSON object matching the schema below. Do not include markdown code block syntax (like \`\`\`json) or any explanation text outside the JSON. Return only the JSON.
+  const prompt = `
+Return ONLY valid JSON.
 
-JSON Schema to return:
+Generate EXACTLY ${diffDays} itinerary days.
+
+CRITICAL RULES:
+
+Use only real attractions and landmarks.
+
+2.No food, restaurant, cafe or hotel activities in itinerary.
+
+4. Generate EXACTLY 4 activities per day:
+- Morning attraction
+- Afternoon attraction
+- Evening attraction
+- Night attraction
+
+
+
+7. Activities must be realistic and located in the destination city.
+
+8. 
+
+10. Output valid JSON only.
+Each day must contain ONLY sightseeing, attractions, experiences, landmarks, parks, museums, beaches, shopping streets, cultural places or entertainment places.
+Do not invent place names.
+TRAVEL OPTIMIZATION RULES:
+Group nearby attractions together and minimize travel time.
+6. Assume traveler uses public transport and walking whenever possible.
+
+Avoid repeating attractions across days.
+
+The itinerary should focus on attractions and experiences, not meals.
+
+Also generate:
+- 5 restaurants
+- 3 budget recommendations
+
+- 3 solo traveler insights
+Restaurant priceTier:
+- Under ₹100
+- Under ₹200
+- Under ₹500
+- Luxury
+
+Each activity must contain:
+- startTime
+- endTime
+- title
+- description
+- cost
+
+JSON format:
 {
-  "itinerary": [
-    {
-      "dayNumber": 1,
-      "date": "2026-06-15",
-      "activities": [
-        {
-          "timeOfDay": "Morning",
-          "title": "Activity name",
-          "description": "Short budget/safety tip",
-          "cost": 150,
-          "locationName": "Specific attraction name",
-          "coordinates": { "lat": 15.49, "lng": 73.82 }
-        }
-      ]
-    }
-  ],
-  "hotels": [
-    {
-      "name": "Hostel/Guesthouse name",
-      "pricePerNight": 800,
-      "rating": 4.6,
-      "safetyScore": 95,
-      "notes": "Why it fits solo backpackers",
-      "coordinates": { "lat": 15.49, "lng": 73.82 }
-    }
-  ],
-  "restaurants": [
-    {
-      "name": "Local street food/cafe name",
-      "priceTier": "Under ₹100",
-      "rating": 4.5,
-      "cuisine": "Local flavor",
-      "location": "Address area",
-      "notes": "Safety/hygiene note",
-      "coordinates": { "lat": 15.49, "lng": 73.82 }
-    }
-  ],
-  "aiRecommendations": [
-    {
-      "title": "Use public bus",
-      "type": "Budget Saving",
-      "savings": 500,
-      "description": "Local transport recommendation details",
-      "recommendationScore": 92
-    }
-  ]
+  "itinerary": [],
+  "restaurants": [],
+  "aiRecommendations": [],
+  "soloTravelerInsights": []
 }
+Destination: ${destination}
+Budget: ${budget}
+Travel Style: ${travelStyle}
+Duration: ${diffDays} days
 
-Rules:
-1. "timeOfDay" MUST be one of: 'Morning', 'Afternoon', 'Evening', 'Night'.
-2. Budget-focused: hotels and food should reflect a ₹${budget} total budget (e.g. hostels under ₹1000/night for backpacking).
-3. Highly realistic coordinates matching the geography of ${destination}.
-4. Keep JSON formatted clean.`;
 
-    const response = await axios.post(url, {
-      contents: [{ parts: [{ text: prompt }] }],
-      generationConfig: {
-        responseMimeType: "application/json"
+Return JSON only.
+`;
+  console.log("KEY LENGTH:", OPENROUTER_API_KEY.length);
+
+console.log("KEY STARTS WITH:", OPENROUTER_API_KEY.substring(0, 10));
+ const response = await axios.post(
+  "https://openrouter.ai/api/v1/chat/completions",
+  {
+    model: "google/gemma-4-31b-it",
+    messages: [
+      {
+        role: "user",
+        content: prompt
       }
-    }, {
-      headers: { 'Content-Type': 'application/json' },
-      timeout: 15000 // 15s timeout
-    });
+    ]
+  },
+  {
+   headers: {
+  Authorization: `Bearer ${OPENROUTER_API_KEY}`,
+  "Content-Type": "application/json"
+},
+    timeout: 180000
+  }
+);
+console.log("=================================");
+console.log("OPENROUTER RAW RESPONSE");
+console.log("=================================");
 
-    const rawText = response.data?.candidates?.[0]?.content?.parts?.[0]?.text;
+console.log(JSON.stringify(response.data, null, 2));
+
+console.log("=================================");
+const rawText =
+response.data.choices[0].message.content;
+console.log("OLLAMA RESPONSE:");
+console.log(rawText);
     if (rawText) {
-      const parsedData = JSON.parse(rawText.trim());
+     let parsedData;
+     try {
+  const cleanedText = rawText
+  .replace(/```json/g, "")
+  .replace(/```/g, "")
+  .trim();
+
+console.log("CLEANED TEXT:");
+console.log(cleanedText);
+
+const start = cleanedText.indexOf("{");
+const end = cleanedText.lastIndexOf("}");
+
+const jsonText = cleanedText.substring(start, end + 1);
+
+const fixedText = jsonText
+  .replace(/,\s*]/g, "]")
+  .replace(/,\s*}/g, "}");
+
+console.log("FIXED TEXT:");
+console.log(fixedText);
+
+parsedData = JSON.parse(fixedText);
+
+parsedData.restaurants = parsedData.restaurants || [];
+const validTiers = [
+  "Under ₹100",
+  "Under ₹200",
+  "Under ₹500",
+  "Luxury"
+];
+
+parsedData.restaurants.forEach(r => {
+
+  if (r.priceTier === "Mid Range") {
+    r.priceTier = "Under ₹500";
+  }
+
+  if (r.priceTier === "Budget") {
+    r.priceTier = "Under ₹200";
+  }
+
+  if (r.priceTier === "Cheap") {
+    r.priceTier = "Under ₹100";
+  }
+
+  if (r.priceTier === "Over ₹500") {
+    r.priceTier = "Luxury";
+  }
+
+  if (!validTiers.includes(r.priceTier)) {
+    r.priceTier = "Under ₹200";
+  }
+});
+
+parsedData.itinerary?.forEach((day, dayIndex) => {
+
+  day.dayNumber = day.dayNumber || day.day || (dayIndex + 1);
+
+  day.activities?.forEach((activity, actIndex) => {
+
+    const slots = [
+      "Morning",
+      "Afternoon",
+      "Evening",
+      "Night"
+    ];
+
+    if (!activity.timeOfDay) {
+      activity.timeOfDay = slots[actIndex];
+    }
+
+    if (typeof activity.cost === "string") {
+      activity.cost =
+        parseInt(activity.cost.replace(/\D/g, "")) || 0;
+    }
+
+  });
+
+});
+parsedData.aiRecommendations = parsedData.aiRecommendations || [];
+parsedData.soloTravelerInsights =
+  parsedData.soloTravelerInsights || [];
+parsedData.aiRecommendations.forEach(rec => {
+  rec.title = rec.title || "Travel Tip";
+  rec.type = rec.type || "Budget Saving";
+  rec.description = rec.description || "";
+  rec.recommendationScore = rec.recommendationScore || 85;
+});
+
+  console.log(
+    JSON.stringify(parsedData, null, 2)
+  );
+
+  console.log(
+    "Days Generated:",
+    parsedData.itinerary?.length
+  );
+
+} catch (err) {
+  console.log(JSON.stringify(error.response?.data, null, 2));
+  console.log("Status:", error.response?.status);
+
+console.log(
+  "Error Data:",
+  JSON.stringify(error.response?.data, null, 2)
+);
+  
+  console.log("Llama returned invalid JSON");
+console.log("RETURNING FALLBACK DATA");
+
+  return generateFallbackItinerary(
+    destination,
+    budget,
+    diffDays,
+    travelStyle,
+    interests,
+    sDate
+  );
+}
       // Adjust dates dynamically
       if (parsedData.itinerary) {
-        parsedData.itinerary.forEach((day, index) => {
-          const current = new Date(sDate);
-          current.setDate(sDate.getDate() + index);
-          day.date = current;
-        });
-      }
-      return parsedData;
+  parsedData.itinerary.forEach((day, index) => {
+    const current = new Date(sDate);
+    current.setDate(sDate.getDate() + index);
+    day.date = current;
+  });
+}
+
+console.log("RESTAURANTS:");
+console.log(JSON.stringify(parsedData.restaurants, null, 2));
+
+console.log("AI RECOMMENDATIONS:");
+console.log(JSON.stringify(parsedData.aiRecommendations, null, 2));
+
+console.log("SOLO TRAVELER INSIGHTS:");
+console.log(JSON.stringify(parsedData.soloTravelerInsights, null, 2));
+
+console.log("RETURNING AI DATA");
+
+return parsedData;
     }
     
     throw new Error('Empty response from Gemini API');
   } catch (error) {
+    console.log("Status:", error.response?.status);
+    console.log("Error Data:", error.response?.data);
+    
     console.error('[Gemini Service] Gemini AI call failed. Falling back to local planner. Error:', error.message);
-    return generateFallbackItinerary(destination, budget, diffDays, travelStyle, interests, sDate);
+    
+    console.log("RETURNING FALLBACK DATA");
+     return generateFallbackItinerary(destination, budget, diffDays, travelStyle, interests, sDate);
   }
 };
 

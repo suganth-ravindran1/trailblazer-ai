@@ -13,6 +13,11 @@ const app = express();
 // Connect to MongoDB
 connectDB();
 
+app.use(
+ "/api/hotels",
+ require("./routes/hotelRoutes")
+);
+
 // Global Middlewares
 app.use(cors());
 app.use(express.json());
@@ -27,6 +32,10 @@ app.use((req, res, next) => {
 app.use('/api/auth', authRoutes);
 app.use('/api/trips', tripRoutes);
 app.use('/api/discovery', discoveryRoutes);
+
+const hotelRoutes = require("./routes/hotelRoutes");
+
+app.use("/api/hotels", hotelRoutes);
 
 // Health check endpoint
 app.get('/health', (req, res) => {

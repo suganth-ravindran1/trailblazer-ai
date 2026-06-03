@@ -1,0 +1,52 @@
+[
+  {
+    "name": "Generator London",
+    "pricePerNight": 3200,
+    "rating": 4.4,
+    "safetyScore": 89,
+    "notes": "Popular backpacker hostel near King's Cross with coworking spaces and social events.",
+    "category": "Budget",
+    "image": "https://images.unsplash.com/photo-1551882547-ff40c63fe5fa",
+    "link": "https://staygenerator.com"
+  },
+  {
+    "name": "YHA London St Pancras",
+    "pricePerNight": 3500,
+    "rating": 4.5,
+    "safetyScore": 92,
+    "notes": "Well-rated hostel opposite St Pancras station with excellent transport access.",
+    "category": "Budget",
+    "image": "https://images.unsplash.com/photo-1564501049412-61c2a3083791",
+    "link": "https://www.yha.org.uk"
+  },
+  {
+    "name": "The Z Hotel Soho",
+    "pricePerNight": 6800,
+    "rating": 4.4,
+    "safetyScore": 95,
+    "notes": "Compact modern rooms in the heart of Soho close to theatres and nightlife.",
+    "category": "Mid-Range",
+    "image": "https://images.unsplash.com/photo-1445019980597-93fa8acb246c",
+    "link": "https://www.thezhotels.com"
+  },
+  {
+    "name": "Premier Inn London County Hall",
+    "pricePerNight": 8200,
+    "rating": 4.6,
+    "safetyScore": 96,
+    "notes": "Excellent family-friendly hotel near the London Eye and Westminster.",
+    "category": "Mid-Range",
+    "image": "https://images.unsplash.com/photo-1522708323590-d24dbb6b0267",
+    "link": "https://www.premierinn.com"
+  },
+  {
+    "name": "Park Plaza Westminster Bridge",
+    "pricePerNight": 14500,
+    "rating": 4.7,
+    "safetyScore": 98,
+    "notes": "Luxury hotel with Thames views and walking distance to major attractions.",
+    "category": "Premium",
+    "image": "https://images.unsplash.com/photo-1578683010236-d716f9a3f461",
+    "link": "https://www.parkplaza.com"
+  }
+]
