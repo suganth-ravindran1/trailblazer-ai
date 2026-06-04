@@ -169,6 +169,9 @@ const generateItinerary = async (req, res) => {
     trip.itinerary = aiData.itinerary || trip.itinerary;
     trip.hotels = aiData.hotels || trip.hotels;
     trip.restaurants = aiData.restaurants || trip.restaurants;
+   trip.soloTravelerInsights =
+  aiData.soloTravelerInsights ||
+  trip.soloTravelerInsights;
     trip.aiRecommendations = aiData.aiRecommendations || trip.aiRecommendations;
     trip.weatherInfo = aiData.weatherInfo || trip.weatherInfo;
 

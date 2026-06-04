@@ -1,0 +1,204 @@
+[
+  {
+    "name": "Zostel Alleppey",
+    "pricePerNight": 1800,
+    "rating": 4.5,
+    "safetyScore": 93,
+    "notes": "Popular backpacker hostel near Alleppey beach and backwaters.",
+    "category": "Budget",
+    "image": "https://images.unsplash.com/photo-1551882547-ff40c63fe5fa",
+    "link": "https://www.zostel.com"
+  },
+  {
+    "name": "The Lost Hostels Varkala",
+    "pricePerNight": 1600,
+    "rating": 4.4,
+    "safetyScore": 92,
+    "notes": "Affordable stay near Varkala Cliff and beach.",
+    "category": "Budget",
+    "image": "https://images.unsplash.com/photo-1564501049412-61c2a3083791",
+    "link": "https://thelosthostels.com"
+  },
+  {
+    "name": "GoStops Kochi",
+    "pricePerNight": 1500,
+    "rating": 4.3,
+    "safetyScore": 91,
+    "notes": "Backpacker-friendly hostel in Fort Kochi.",
+    "category": "Budget",
+    "image": "https://images.unsplash.com/photo-1551882547-ff40c63fe5fa",
+    "link": "https://gostops.com"
+  },
+  {
+    "name": "Vedanta Wake Up Fort Kochi",
+    "pricePerNight": 1700,
+    "rating": 4.2,
+    "safetyScore": 91,
+    "notes": "Comfortable budget stay near heritage attractions.",
+    "category": "Budget",
+    "image": "https://images.unsplash.com/photo-1564501049412-61c2a3083791",
+    "link": "https://vedantawakeup.com"
+  },
+  {
+    "name": "Marari Beach Homestay",
+    "pricePerNight": 2200,
+    "rating": 4.5,
+    "safetyScore": 93,
+    "notes": "Peaceful homestay close to Marari Beach.",
+    "category": "Budget",
+    "image": "https://images.unsplash.com/photo-1551882547-ff40c63fe5fa",
+    "link": "https://www.booking.com"
+  },
+  {
+    "name": "Dream Catcher Homestay Munnar",
+    "pricePerNight": 2400,
+    "rating": 4.4,
+    "safetyScore": 92,
+    "notes": "Scenic tea-estate views in Munnar.",
+    "category": "Budget",
+    "image": "https://images.unsplash.com/photo-1564501049412-61c2a3083791",
+    "link": "https://www.booking.com"
+  },
+  {
+    "name": "Backpackers Hostel Kochi",
+    "pricePerNight": 1800,
+    "rating": 4.3,
+    "safetyScore": 91,
+    "notes": "Popular among solo travelers and digital nomads.",
+    "category": "Budget",
+    "image": "https://images.unsplash.com/photo-1551882547-ff40c63fe5fa",
+    "link": "https://www.hostelworld.com"
+  },
+
+  {
+    "name": "Abad Turtle Beach Resort",
+    "pricePerNight": 6200,
+    "rating": 4.5,
+    "safetyScore": 95,
+    "notes": "Beachfront resort near Marari Beach.",
+    "category": "Mid-Range",
+    "image": "https://images.unsplash.com/photo-1445019980597-93fa8acb246c",
+    "link": "https://www.abadhotels.com"
+  },
+  {
+    "name": "The Leaf Munnar",
+    "pricePerNight": 6800,
+    "rating": 4.6,
+    "safetyScore": 96,
+    "notes": "Hilltop resort with panoramic tea garden views.",
+    "category": "Mid-Range",
+    "image": "https://images.unsplash.com/photo-1445019980597-93fa8acb246c",
+    "link": "https://theleafmunnar.com"
+  },
+  {
+    "name": "Casino Hotel Kochi",
+    "pricePerNight": 7200,
+    "rating": 4.6,
+    "safetyScore": 96,
+    "notes": "Well-known city hotel with modern facilities.",
+    "category": "Mid-Range",
+    "image": "https://images.unsplash.com/photo-1445019980597-93fa8acb246c",
+    "link": "https://www.cghearth.com"
+  },
+  {
+    "name": "Green Cove Resort Varkala",
+    "pricePerNight": 5900,
+    "rating": 4.5,
+    "safetyScore": 95,
+    "notes": "Quiet resort close to Varkala Cliff.",
+    "category": "Mid-Range",
+    "image": "https://images.unsplash.com/photo-1445019980597-93fa8acb246c",
+    "link": "https://www.booking.com"
+  },
+  {
+    "name": "Eastend Munnar",
+    "pricePerNight": 6400,
+    "rating": 4.4,
+    "safetyScore": 95,
+    "notes": "Central Munnar hotel with mountain views.",
+    "category": "Mid-Range",
+    "image": "https://images.unsplash.com/photo-1445019980597-93fa8acb246c",
+    "link": "https://eastendmunnar.com"
+  },
+  {
+    "name": "The Fog Resort Munnar",
+    "pricePerNight": 7600,
+    "rating": 4.7,
+    "safetyScore": 97,
+    "notes": "Luxury-style experience at a mid-range price.",
+    "category": "Mid-Range",
+    "image": "https://images.unsplash.com/photo-1445019980597-93fa8acb246c",
+    "link": "https://fogmunnarresorts.com"
+  },
+  {
+    "name": "Uday Backwater Resort",
+    "pricePerNight": 7000,
+    "rating": 4.5,
+    "safetyScore": 95,
+    "notes": "Beautiful backwater property in Alleppey.",
+    "category": "Mid-Range",
+    "image": "https://images.unsplash.com/photo-1445019980597-93fa8acb246c",
+    "link": "https://udaybackwaterresort.com"
+  },
+
+  {
+    "name": "Kumarakom Lake Resort",
+    "pricePerNight": 18000,
+    "rating": 4.9,
+    "safetyScore": 99,
+    "notes": "Award-winning luxury resort on Vembanad Lake.",
+    "category": "Premium",
+    "image": "https://images.unsplash.com/photo-1578683010236-d716f9a3f461",
+    "link": "https://www.kumarakomlakeresort.in"
+  },
+  {
+    "name": "Taj Bekal Resort & Spa",
+    "pricePerNight": 22000,
+    "rating": 4.9,
+    "safetyScore": 99,
+    "notes": "Luxury riverside retreat with premium spa facilities.",
+    "category": "Premium",
+    "image": "https://images.unsplash.com/photo-1578683010236-d716f9a3f461",
+    "link": "https://www.tajhotels.com"
+  },
+  {
+    "name": "Le Meridien Kochi",
+    "pricePerNight": 16000,
+    "rating": 4.8,
+    "safetyScore": 98,
+    "notes": "Luxury waterfront hotel in Kochi.",
+    "category": "Premium",
+    "image": "https://images.unsplash.com/photo-1578683010236-d716f9a3f461",
+    "link": "https://www.marriott.com"
+  },
+  {
+    "name": "Niraamaya Retreats Kovalam",
+    "pricePerNight": 24000,
+    "rating": 4.9,
+    "safetyScore": 99,
+    "notes": "Clifftop wellness retreat overlooking the Arabian Sea.",
+    "category": "Premium",
+    "image": "https://images.unsplash.com/photo-1578683010236-d716f9a3f461",
+    "link": "https://niraamaya.com"
+  },
+  {
+    "name": "The Raviz Ashtamudi",
+    "pricePerNight": 17000,
+    "rating": 4.8,
+    "safetyScore": 98,
+    "notes": "Luxury lakeside resort famous for Kerala hospitality.",
+    "category": "Premium",
+    "image": "https://images.unsplash.com/photo-1578683010236-d716f9a3f461",
+    "link": "https://www.theraviz.com"
+  },
+  {
+    "name": "Fragrant Nature Kochi",
+    "pricePerNight": 19000,
+    "rating": 4.8,
+    "safetyScore": 98,
+    "notes": "Boutique luxury hotel in historic Fort Kochi.",
+    "category": "Premium",
+    "image": "https://images.unsplash.com/photo-1578683010236-d716f9a3f461",
+    "link": "https://fragrantnature.com"
+  }
+]

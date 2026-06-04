@@ -1,52 +1,144 @@
 [
   {
-    "name": "Generator London",
-    "pricePerNight": 3200,
-    "rating": 4.4,
-    "safetyScore": 89,
-    "notes": "Popular backpacker hostel near King's Cross with coworking spaces and social events.",
-    "category": "Budget",
-    "image": "https://images.unsplash.com/photo-1551882547-ff40c63fe5fa",
-    "link": "https://staygenerator.com"
-  },
-  {
-    "name": "YHA London St Pancras",
-    "pricePerNight": 3500,
-    "rating": 4.5,
-    "safetyScore": 92,
-    "notes": "Well-rated hostel opposite St Pancras station with excellent transport access.",
-    "category": "Budget",
-    "image": "https://images.unsplash.com/photo-1564501049412-61c2a3083791",
-    "link": "https://www.yha.org.uk"
-  },
-  {
-    "name": "The Z Hotel Soho",
-    "pricePerNight": 6800,
-    "rating": 4.4,
+    "name": "Rove Downtown Dubai",
+    "pricePerNight": 4200,
+    "rating": 4.7,
     "safetyScore": 95,
-    "notes": "Compact modern rooms in the heart of Soho close to theatres and nightlife.",
-    "category": "Mid-Range",
-    "image": "https://images.unsplash.com/photo-1445019980597-93fa8acb246c",
-    "link": "https://www.thezhotels.com"
+    "category": "Budget"
   },
   {
-    "name": "Premier Inn London County Hall",
-    "pricePerNight": 8200,
+    "name": "Premier Inn Dubai Al Jaddaf",
+    "pricePerNight": 3900,
+    "rating": 4.5,
+    "safetyScore": 94,
+    "category": "Budget"
+  },
+  {
+    "name": "Citymax Hotel Bur Dubai",
+    "pricePerNight": 3500,
+    "rating": 4.3,
+    "safetyScore": 92,
+    "category": "Budget"
+  },
+  {
+    "name": "Ibis One Central",
+    "pricePerNight": 3700,
+    "rating": 4.4,
+    "safetyScore": 93,
+    "category": "Budget"
+  },
+  {
+    "name": "Holiday Inn Express Dubai Airport",
+    "pricePerNight": 4000,
+    "rating": 4.4,
+    "safetyScore": 94,
+    "category": "Budget"
+  },
+  {
+    "name": "Hampton by Hilton Al Seef",
+    "pricePerNight": 4500,
+    "rating": 4.6,
+    "safetyScore": 95,
+    "category": "Budget"
+  },
+  {
+    "name": "Golden Sands Hotel Apartments",
+    "pricePerNight": 3800,
+    "rating": 4.3,
+    "safetyScore": 92,
+    "category": "Budget"
+  },
+
+  {
+    "name": "Hilton Garden Inn Dubai",
+    "pricePerNight": 7200,
     "rating": 4.6,
     "safetyScore": 96,
-    "notes": "Excellent family-friendly hotel near the London Eye and Westminster.",
-    "category": "Mid-Range",
-    "image": "https://images.unsplash.com/photo-1522708323590-d24dbb6b0267",
-    "link": "https://www.premierinn.com"
+    "category": "Mid-Range"
   },
   {
-    "name": "Park Plaza Westminster Bridge",
-    "pricePerNight": 14500,
+    "name": "Aloft Dubai Creek",
+    "pricePerNight": 7600,
+    "rating": 4.6,
+    "safetyScore": 96,
+    "category": "Mid-Range"
+  },
+  {
+    "name": "Novotel World Trade Centre",
+    "pricePerNight": 7800,
+    "rating": 4.5,
+    "safetyScore": 95,
+    "category": "Mid-Range"
+  },
+  {
+    "name": "Millennium Place Marina",
+    "pricePerNight": 8200,
     "rating": 4.7,
+    "safetyScore": 97,
+    "category": "Mid-Range"
+  },
+  {
+    "name": "DoubleTree by Hilton JBR",
+    "pricePerNight": 8500,
+    "rating": 4.6,
+    "safetyScore": 96,
+    "category": "Mid-Range"
+  },
+  {
+    "name": "Grand Cosmopolitan Hotel",
+    "pricePerNight": 7900,
+    "rating": 4.7,
+    "safetyScore": 97,
+    "category": "Mid-Range"
+  },
+  {
+    "name": "Avani Ibn Battuta Dubai",
+    "pricePerNight": 7400,
+    "rating": 4.5,
+    "safetyScore": 95,
+    "category": "Mid-Range"
+  },
+
+  {
+    "name": "JW Marriott Marquis Dubai",
+    "pricePerNight": 14500,
+    "rating": 4.8,
     "safetyScore": 98,
-    "notes": "Luxury hotel with Thames views and walking distance to major attractions.",
-    "category": "Premium",
-    "image": "https://images.unsplash.com/photo-1578683010236-d716f9a3f461",
-    "link": "https://www.parkplaza.com"
+    "category": "Premium"
+  },
+  {
+    "name": "Atlantis The Palm",
+    "pricePerNight": 22000,
+    "rating": 4.9,
+    "safetyScore": 99,
+    "category": "Premium"
+  },
+  {
+    "name": "Burj Al Arab",
+    "pricePerNight": 45000,
+    "rating": 5.0,
+    "safetyScore": 100,
+    "category": "Premium"
+  },
+  {
+    "name": "Armani Hotel Dubai",
+    "pricePerNight": 28000,
+    "rating": 4.9,
+    "safetyScore": 99,
+    "category": "Premium"
+  },
+  {
+    "name": "Address Sky View",
+    "pricePerNight": 18000,
+    "rating": 4.8,
+    "safetyScore": 98,
+    "category": "Premium"
+  },
+  {
+    "name": "One&Only Royal Mirage",
+    "pricePerNight": 25000,
+    "rating": 4.9,
+    "safetyScore": 99,
+    "category": "Premium"
   }
 ]

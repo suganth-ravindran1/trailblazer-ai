@@ -1,0 +1,202 @@
+[
+  {
+    "name": "Lub d Bangkok Siam",
+    "pricePerNight": 1800,
+    "rating": 4.5,
+    "safetyScore": 92,
+    "notes": "Popular backpacker hostel near Siam Square and BTS station.",
+    "category": "Budget",
+    "image": "https://images.unsplash.com/photo-1551882547-ff40c63fe5fa",
+    "link": "https://lubd.com"
+  },
+  {
+    "name": "Bed Station Hostel",
+    "pricePerNight": 1700,
+    "rating": 4.6,
+    "safetyScore": 93,
+    "notes": "Modern hostel with excellent social atmosphere.",
+    "category": "Budget",
+    "image": "https://images.unsplash.com/photo-1564501049412-61c2a3083791",
+    "link": "https://bedstationhostel.com"
+  },
+  {
+    "name": "NapPark Hostel",
+    "pricePerNight": 1600,
+    "rating": 4.5,
+    "safetyScore": 92,
+    "notes": "Highly rated hostel near Khao San Road.",
+    "category": "Budget",
+    "image": "https://images.unsplash.com/photo-1551882547-ff40c63fe5fa",
+    "link": "https://nappark.com"
+  },
+  {
+    "name": "The Printing House Poshtel",
+    "pricePerNight": 1900,
+    "rating": 4.4,
+    "safetyScore": 91,
+    "notes": "Boutique hostel with rooftop cafe.",
+    "category": "Budget",
+    "image": "https://images.unsplash.com/photo-1564501049412-61c2a3083791",
+    "link": "https://printinghouseposhtel.com"
+  },
+  {
+    "name": "Here Hostel Bangkok",
+    "pricePerNight": 1800,
+    "rating": 4.4,
+    "safetyScore": 91,
+    "notes": "Quiet hostel with garden courtyard.",
+    "category": "Budget",
+    "image": "https://images.unsplash.com/photo-1551882547-ff40c63fe5fa",
+    "link": "https://herehostelbangkok.com"
+  },
+  {
+    "name": "Siam Journey Guesthouse",
+    "pricePerNight": 1500,
+    "rating": 4.3,
+    "safetyScore": 90,
+    "notes": "Affordable guesthouse close to shopping districts.",
+    "category": "Budget",
+    "image": "https://images.unsplash.com/photo-1564501049412-61c2a3083791",
+    "link": "https://siamjourney.com"
+  },
+  {
+    "name": "Khaosan Art Hotel",
+    "pricePerNight": 1700,
+    "rating": 4.2,
+    "safetyScore": 90,
+    "notes": "Budget hotel near Bangkok nightlife.",
+    "category": "Budget",
+    "image": "https://images.unsplash.com/photo-1551882547-ff40c63fe5fa",
+    "link": "https://khaosanarthotel.com"
+  },
+  {
+    "name": "Ibis Bangkok Riverside",
+    "pricePerNight": 4800,
+    "rating": 4.5,
+    "safetyScore": 95,
+    "notes": "Comfortable riverside hotel with pool.",
+    "category": "Mid-Range",
+    "image": "https://images.unsplash.com/photo-1445019980597-93fa8acb246c",
+    "link": "https://all.accor.com"
+  },
+  {
+    "name": "Holiday Inn Express Siam",
+    "pricePerNight": 5500,
+    "rating": 4.5,
+    "safetyScore": 95,
+    "notes": "Convenient stay near Siam shopping district.",
+    "category": "Mid-Range",
+    "image": "https://images.unsplash.com/photo-1445019980597-93fa8acb246c",
+    "link": "https://ihg.com"
+  },
+  {
+    "name": "Nouvo City Hotel",
+    "pricePerNight": 5200,
+    "rating": 4.4,
+    "safetyScore": 94,
+    "notes": "Modern hotel near the Grand Palace area.",
+    "category": "Mid-Range",
+    "image": "https://images.unsplash.com/photo-1445019980597-93fa8acb246c",
+    "link": "https://nouvocityhotel.com"
+  },
+  {
+    "name": "The Quarter Ari",
+    "pricePerNight": 6000,
+    "rating": 4.6,
+    "safetyScore": 96,
+    "notes": "Stylish hotel in Bangkok's trendy Ari district.",
+    "category": "Mid-Range",
+    "image": "https://images.unsplash.com/photo-1445019980597-93fa8acb246c",
+    "link": "https://thequarterari.com"
+  },
+  {
+    "name": "Eastin Grand Sathorn",
+    "pricePerNight": 7200,
+    "rating": 4.7,
+    "safetyScore": 97,
+    "notes": "Direct BTS access and excellent skyline views.",
+    "category": "Mid-Range",
+    "image": "https://images.unsplash.com/photo-1445019980597-93fa8acb246c",
+    "link": "https://eastingrandsathorn.com"
+  },
+  {
+    "name": "Amara Bangkok",
+    "pricePerNight": 6800,
+    "rating": 4.6,
+    "safetyScore": 96,
+    "notes": "Rooftop infinity pool and city views.",
+    "category": "Mid-Range",
+    "image": "https://images.unsplash.com/photo-1445019980597-93fa8acb246c",
+    "link": "https://amarahotels.com"
+  },
+  {
+    "name": "Mode Sathorn Hotel",
+    "pricePerNight": 6200,
+    "rating": 4.5,
+    "safetyScore": 95,
+    "notes": "Modern hotel connected to BTS network.",
+    "category": "Mid-Range",
+    "image": "https://images.unsplash.com/photo-1445019980597-93fa8acb246c",
+    "link": "https://modesathorn.com"
+  },
+  {
+    "name": "Mandarin Oriental Bangkok",
+    "pricePerNight": 25000,
+    "rating": 4.9,
+    "safetyScore": 99,
+    "notes": "Legendary luxury hotel on the Chao Phraya River.",
+    "category": "Premium",
+    "image": "https://images.unsplash.com/photo-1578683010236-d716f9a3f461",
+    "link": "https://mandarinoriental.com"
+  },
+  {
+    "name": "The Peninsula Bangkok",
+    "pricePerNight": 22000,
+    "rating": 4.9,
+    "safetyScore": 99,
+    "notes": "Luxury riverside resort with panoramic views.",
+    "category": "Premium",
+    "image": "https://images.unsplash.com/photo-1578683010236-d716f9a3f461",
+    "link": "https://peninsula.com"
+  },
+  {
+    "name": "Shangri-La Bangkok",
+    "pricePerNight": 21000,
+    "rating": 4.8,
+    "safetyScore": 99,
+    "notes": "Elegant riverside luxury experience.",
+    "category": "Premium",
+    "image": "https://images.unsplash.com/photo-1578683010236-d716f9a3f461",
+    "link": "https://shangri-la.com"
+  },
+  {
+    "name": "Banyan Tree Bangkok",
+    "pricePerNight": 19000,
+    "rating": 4.8,
+    "safetyScore": 98,
+    "notes": "Famous rooftop dining and luxury suites.",
+    "category": "Premium",
+    "image": "https://images.unsplash.com/photo-1578683010236-d716f9a3f461",
+    "link": "https://banyantree.com"
+  },
+  {
+    "name": "Anantara Riverside Bangkok",
+    "pricePerNight": 18000,
+    "rating": 4.8,
+    "safetyScore": 98,
+    "notes": "Resort-style luxury along the river.",
+    "category": "Premium",
+    "image": "https://images.unsplash.com/photo-1578683010236-d716f9a3f461",
+    "link": "https://anantara.com"
+  },
+  {
+    "name": "Siam Kempinski Hotel",
+    "pricePerNight": 24000,
+    "rating": 4.9,
+    "safetyScore": 99,
+    "notes": "Premium luxury hotel next to Siam Paragon.",
+    "category": "Premium",
+    "image": "https://images.unsplash.com/photo-1578683010236-d716f9a3f461",
+    "link": "https://kempinski.com"
+  }
+]

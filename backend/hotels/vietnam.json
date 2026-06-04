@@ -1,0 +1,165 @@
+[
+  {
+    "name": "Mad Monkey Hanoi",
+    "pricePerNight": 1400,
+    "rating": 4.4,
+    "safetyScore": 92,
+    "notes": "Popular backpacker hostel in Hanoi Old Quarter.",
+    "category": "Budget"
+  },
+  {
+    "name": "Nexy Hostel Hanoi",
+    "pricePerNight": 1600,
+    "rating": 4.5,
+    "safetyScore": 93,
+    "notes": "Modern hostel near Hoan Kiem Lake.",
+    "category": "Budget"
+  },
+  {
+    "name": "Vietnam Backpacker Hostels",
+    "pricePerNight": 1500,
+    "rating": 4.4,
+    "safetyScore": 92,
+    "notes": "Popular chain among solo travelers.",
+    "category": "Budget"
+  },
+  {
+    "name": "The Hideout Hostel Saigon",
+    "pricePerNight": 1700,
+    "rating": 4.5,
+    "safetyScore": 93,
+    "notes": "Social hostel in Ho Chi Minh City.",
+    "category": "Budget"
+  },
+  {
+    "name": "Hanoi EcoStay Hostel",
+    "pricePerNight": 1300,
+    "rating": 4.3,
+    "safetyScore": 91,
+    "notes": "Affordable stay in central Hanoi.",
+    "category": "Budget"
+  },
+
+  {
+    "name": "La Siesta Hanoi",
+    "pricePerNight": 6200,
+    "rating": 4.8,
+    "safetyScore": 97,
+    "notes": "Highly rated boutique hotel in Hanoi.",
+    "category": "Mid-Range"
+  },
+  {
+    "name": "Golden Silk Boutique Hotel",
+    "pricePerNight": 5800,
+    "rating": 4.6,
+    "safetyScore": 96,
+    "notes": "Comfortable hotel near Old Quarter.",
+    "category": "Mid-Range"
+  },
+  {
+    "name": "Sanouva Saigon Hotel",
+    "pricePerNight": 6400,
+    "rating": 4.6,
+    "safetyScore": 96,
+    "notes": "Modern hotel in Ho Chi Minh City center.",
+    "category": "Mid-Range"
+  },
+  {
+    "name": "Hanoi Pearl Hotel",
+    "pricePerNight": 7000,
+    "rating": 4.7,
+    "safetyScore": 97,
+    "notes": "Excellent location near Hoan Kiem Lake.",
+    "category": "Mid-Range"
+  },
+  {
+    "name": "May De Ville Hotel",
+    "pricePerNight": 6800,
+    "rating": 4.6,
+    "safetyScore": 96,
+    "notes": "Popular among international tourists.",
+    "category": "Mid-Range"
+  },
+
+  {
+    "name": "Sofitel Legend Metropole Hanoi",
+    "pricePerNight": 22000,
+    "rating": 4.9,
+    "safetyScore": 99,
+    "notes": "Historic luxury hotel in Hanoi.",
+    "category": "Premium"
+  },
+  {
+    "name": "InterContinental Hanoi Westlake",
+    "pricePerNight": 18000,
+    "rating": 4.8,
+    "safetyScore": 99,
+    "notes": "Luxury hotel built over West Lake.",
+    "category": "Premium"
+  },
+  {
+    "name": "Park Hyatt Saigon",
+    "pricePerNight": 24000,
+    "rating": 4.9,
+    "safetyScore": 99,
+    "notes": "One of Ho Chi Minh City's finest hotels.",
+    "category": "Premium"
+  },
+  {
+    "name": "The Reverie Saigon",
+    "pricePerNight": 28000,
+    "rating": 5.0,
+    "safetyScore": 100,
+    "notes": "Ultra-luxury hotel in District 1.",
+    "category": "Premium"
+  },
+  {
+    "name": "JW Marriott Hanoi",
+    "pricePerNight": 20000,
+    "rating": 4.9,
+    "safetyScore": 99,
+    "notes": "Iconic luxury property in Hanoi.",
+    "category": "Premium"
+  },
+
+  {
+    "name": "Hangout Hostel HCMC",
+    "pricePerNight": 1500,
+    "rating": 4.3,
+    "safetyScore": 91,
+    "notes": "Budget stay in Ho Chi Minh City.",
+    "category": "Budget"
+  },
+  {
+    "name": "City Backpackers Hostel",
+    "pricePerNight": 1400,
+    "rating": 4.2,
+    "safetyScore": 90,
+    "notes": "Affordable option near tourist attractions.",
+    "category": "Budget"
+  },
+  {
+    "name": "Alagon Saigon Hotel",
+    "pricePerNight": 7200,
+    "rating": 4.6,
+    "safetyScore": 96,
+    "notes": "Rooftop pool and central location.",
+    "category": "Mid-Range"
+  },
+  {
+    "name": "Silverland Yen Hotel",
+    "pricePerNight": 7600,
+    "rating": 4.7,
+    "safetyScore": 97,
+    "notes": "Stylish boutique hotel in District 1.",
+    "category": "Mid-Range"
+  },
+  {
+    "name": "Sheraton Saigon Grand Opera",
+    "pricePerNight": 23000,
+    "rating": 4.9,
+    "safetyScore": 99,
+    "notes": "Luxury hotel overlooking Nguyen Hue Boulevard.",
+    "category": "Premium"
+  }
+]

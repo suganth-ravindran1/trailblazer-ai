@@ -1,0 +1,205 @@
+[
+  {
+    "name": "Zostel Manali",
+    "pricePerNight": 1800,
+    "rating": 4.6,
+    "safetyScore": 94,
+    "notes": "Popular backpacker hostel with mountain views.",
+    "category": "Budget",
+    "image": "https://images.unsplash.com/photo-1551882547-ff40c63fe5fa",
+    "link": "https://www.zostel.com"
+  },
+  {
+    "name": "The Hosteller Manali",
+    "pricePerNight": 1700,
+    "rating": 4.5,
+    "safetyScore": 93,
+    "notes": "Social hostel near Old Manali cafes.",
+    "category": "Budget",
+    "image": "https://images.unsplash.com/photo-1564501049412-61c2a3083791",
+    "link": "https://thehosteller.com"
+  },
+  {
+    "name": "GoStops Manali",
+    "pricePerNight": 1600,
+    "rating": 4.4,
+    "safetyScore": 92,
+    "notes": "Budget-friendly stay for solo travelers.",
+    "category": "Budget",
+    "image": "https://images.unsplash.com/photo-1551882547-ff40c63fe5fa",
+    "link": "https://gostops.com"
+  },
+  {
+    "name": "Hotel Mountain Top",
+    "pricePerNight": 2800,
+    "rating": 4.3,
+    "safetyScore": 91,
+    "notes": "Affordable hotel with valley views.",
+    "category": "Budget",
+    "image": "https://images.unsplash.com/photo-1564501049412-61c2a3083791",
+    "link": "https://www.booking.com"
+  },
+  {
+    "name": "Hotel Greenfields",
+    "pricePerNight": 3200,
+    "rating": 4.4,
+    "safetyScore": 92,
+    "notes": "Comfortable stay near Mall Road.",
+    "category": "Budget",
+    "image": "https://images.unsplash.com/photo-1551882547-ff40c63fe5fa",
+    "link": "https://www.booking.com"
+  },
+
+  {
+    "name": "The Orchard Greens",
+    "pricePerNight": 6200,
+    "rating": 4.6,
+    "safetyScore": 95,
+    "notes": "Popular mountain resort in Manali.",
+    "category": "Mid-Range",
+    "image": "https://images.unsplash.com/photo-1445019980597-93fa8acb246c",
+    "link": "https://www.booking.com"
+  },
+  {
+    "name": "Snow Valley Resorts",
+    "pricePerNight": 7000,
+    "rating": 4.7,
+    "safetyScore": 96,
+    "notes": "Excellent Himalayan views.",
+    "category": "Mid-Range",
+    "image": "https://images.unsplash.com/photo-1445019980597-93fa8acb246c",
+    "link": "https://www.snowvalleyresorts.com"
+  },
+  {
+    "name": "The Himalayan",
+    "pricePerNight": 8500,
+    "rating": 4.7,
+    "safetyScore": 97,
+    "notes": "Castle-style architecture and mountain scenery.",
+    "category": "Mid-Range",
+    "image": "https://images.unsplash.com/photo-1445019980597-93fa8acb246c",
+    "link": "https://www.thehimalayan.com"
+  },
+  {
+    "name": "Apple Country Resort",
+    "pricePerNight": 6800,
+    "rating": 4.5,
+    "safetyScore": 95,
+    "notes": "Peaceful stay surrounded by apple orchards.",
+    "category": "Mid-Range",
+    "image": "https://images.unsplash.com/photo-1445019980597-93fa8acb246c",
+    "link": "https://www.applecountryresort.com"
+  },
+  {
+    "name": "ManuAllaya Resort",
+    "pricePerNight": 9200,
+    "rating": 4.7,
+    "safetyScore": 97,
+    "notes": "Luxury-style amenities at mid-range pricing.",
+    "category": "Mid-Range",
+    "image": "https://images.unsplash.com/photo-1445019980597-93fa8acb246c",
+    "link": "https://www.manuallaya.com"
+  },
+
+  {
+    "name": "Span Resort & Spa",
+    "pricePerNight": 18000,
+    "rating": 4.8,
+    "safetyScore": 98,
+    "notes": "Premium riverside resort near Beas River.",
+    "category": "Premium",
+    "image": "https://images.unsplash.com/photo-1578683010236-d716f9a3f461",
+    "link": "https://www.spanresort.com"
+  },
+  {
+    "name": "Larisa Resort Manali",
+    "pricePerNight": 16000,
+    "rating": 4.8,
+    "safetyScore": 98,
+    "notes": "Luxury boutique property with mountain views.",
+    "category": "Premium",
+    "image": "https://images.unsplash.com/photo-1578683010236-d716f9a3f461",
+    "link": "https://larisaresorts.com"
+  },
+  {
+    "name": "Solang Valley Resort",
+    "pricePerNight": 20000,
+    "rating": 4.9,
+    "safetyScore": 99,
+    "notes": "Premium stay near adventure sports hub.",
+    "category": "Premium",
+    "image": "https://images.unsplash.com/photo-1578683010236-d716f9a3f461",
+    "link": "https://www.solangvalleyresort.com"
+  },
+  {
+    "name": "Welcomhotel By ITC Manali",
+    "pricePerNight": 22000,
+    "rating": 4.9,
+    "safetyScore": 99,
+    "notes": "Luxury mountain retreat by ITC.",
+    "category": "Premium",
+    "image": "https://images.unsplash.com/photo-1578683010236-d716f9a3f461",
+    "link": "https://www.itchotels.com"
+  },
+  {
+    "name": "Storii By ITC Manali",
+    "pricePerNight": 24000,
+    "rating": 4.9,
+    "safetyScore": 99,
+    "notes": "Premium luxury experience in the Himalayas.",
+    "category": "Premium",
+    "image": "https://images.unsplash.com/photo-1578683010236-d716f9a3f461",
+    "link": "https://www.itchotels.com"
+  },
+
+  {
+    "name": "Hotel Broadways Inn",
+    "pricePerNight": 3400,
+    "rating": 4.3,
+    "safetyScore": 91,
+    "notes": "Budget-friendly option near Mall Road.",
+    "category": "Budget",
+    "image": "https://images.unsplash.com/photo-1564501049412-61c2a3083791",
+    "link": "https://www.booking.com"
+  },
+  {
+    "name": "Hotel Meadows",
+    "pricePerNight": 3600,
+    "rating": 4.2,
+    "safetyScore": 91,
+    "notes": "Quiet stay with mountain surroundings.",
+    "category": "Budget",
+    "image": "https://images.unsplash.com/photo-1564501049412-61c2a3083791",
+    "link": "https://www.booking.com"
+  },
+  {
+    "name": "Hill River Resort",
+    "pricePerNight": 7600,
+    "rating": 4.5,
+    "safetyScore": 95,
+    "notes": "Popular among families and solo travelers.",
+    "category": "Mid-Range",
+    "image": "https://images.unsplash.com/photo-1445019980597-93fa8acb246c",
+    "link": "https://www.booking.com"
+  },
+  {
+    "name": "Royal Park Resort",
+    "pricePerNight": 8200,
+    "rating": 4.6,
+    "safetyScore": 96,
+    "notes": "Excellent valley views and modern amenities.",
+    "category": "Mid-Range",
+    "image": "https://images.unsplash.com/photo-1445019980597-93fa8acb246c",
+    "link": "https://www.booking.com"
+  },
+  {
+    "name": "Baragarh Resort & Spa",
+    "pricePerNight": 17000,
+    "rating": 4.8,
+    "safetyScore": 98,
+    "notes": "Luxury spa retreat overlooking the mountains.",
+    "category": "Premium",
+    "image": "https://images.unsplash.com/photo-1578683010236-d716f9a3f461",
+    "link": "https://www.baragarhresort.com"
+  }
+]

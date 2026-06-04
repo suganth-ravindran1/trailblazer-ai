@@ -122,6 +122,13 @@ const AIRecommendationSchema = new mongoose.Schema({
   recommendationScore: { type: Number, default: 85 } // Calculated score (0 - 100)
 });
 
+const SoloTravelerInsightSchema = new mongoose.Schema({
+  insight: {
+    type: String,
+    required: true
+  }
+});
+
 const TripSchema = new mongoose.Schema(
   {
     user: {
@@ -171,10 +178,13 @@ const TripSchema = new mongoose.Schema(
       default: ''
     },
     weatherInfo: {
-      type: Object,
-      default: {}
-    },
-    aiRecommendations: [AIRecommendationSchema]
+  type: Object,
+  default: {}
+},
+
+aiRecommendations: [AIRecommendationSchema],
+
+soloTravelerInsights: [SoloTravelerInsightSchema]
   },
   { timestamps: true }
 );

@@ -1,0 +1,202 @@
+[
+  {
+    "name": "Cube Boutique Capsule Hotel",
+    "pricePerNight": 2800,
+    "rating": 4.4,
+    "safetyScore": 95,
+    "notes": "Popular capsule hotel in Chinatown ideal for solo travelers.",
+    "category": "Budget",
+    "image": "https://images.unsplash.com/photo-1551882547-ff40c63fe5fa",
+    "link": "https://www.cubecapsulehotels.com"
+  },
+  {
+    "name": "Beary Best Hostel",
+    "pricePerNight": 2500,
+    "rating": 4.3,
+    "safetyScore": 94,
+    "notes": "Affordable hostel near MRT stations and major attractions.",
+    "category": "Budget",
+    "image": "https://images.unsplash.com/photo-1564501049412-61c2a3083791",
+    "link": "https://www.bearybest.com"
+  },
+  {
+    "name": "MET A Space Pod",
+    "pricePerNight": 3000,
+    "rating": 4.5,
+    "safetyScore": 95,
+    "notes": "Futuristic pod-style accommodation in Boat Quay.",
+    "category": "Budget",
+    "image": "https://images.unsplash.com/photo-1551882547-ff40c63fe5fa",
+    "link": "https://www.metaspacepod.com"
+  },
+  {
+    "name": "Hotel Boss",
+    "pricePerNight": 4200,
+    "rating": 4.3,
+    "safetyScore": 95,
+    "notes": "Budget-friendly hotel with excellent city connectivity.",
+    "category": "Budget",
+    "image": "https://images.unsplash.com/photo-1564501049412-61c2a3083791",
+    "link": "https://www.hotelboss.sg"
+  },
+  {
+    "name": "ibis Singapore Novena",
+    "pricePerNight": 4800,
+    "rating": 4.4,
+    "safetyScore": 96,
+    "notes": "Reliable budget stay with easy MRT access.",
+    "category": "Budget",
+    "image": "https://images.unsplash.com/photo-1551882547-ff40c63fe5fa",
+    "link": "https://all.accor.com"
+  },
+  {
+    "name": "YOTEL Singapore",
+    "pricePerNight": 8200,
+    "rating": 4.5,
+    "safetyScore": 97,
+    "notes": "Smart-tech hotel located on Orchard Road.",
+    "category": "Mid-Range",
+    "image": "https://images.unsplash.com/photo-1445019980597-93fa8acb246c",
+    "link": "https://www.yotel.com"
+  },
+  {
+    "name": "Holiday Inn Express Clarke Quay",
+    "pricePerNight": 9000,
+    "rating": 4.6,
+    "safetyScore": 97,
+    "notes": "Great location for nightlife and sightseeing.",
+    "category": "Mid-Range",
+    "image": "https://images.unsplash.com/photo-1445019980597-93fa8acb246c",
+    "link": "https://www.ihg.com"
+  },
+  {
+    "name": "M Social Singapore",
+    "pricePerNight": 9500,
+    "rating": 4.6,
+    "safetyScore": 97,
+    "notes": "Modern hotel popular among digital nomads.",
+    "category": "Mid-Range",
+    "image": "https://images.unsplash.com/photo-1445019980597-93fa8acb246c",
+    "link": "https://www.msocial.com.sg"
+  },
+  {
+    "name": "Village Hotel Bugis",
+    "pricePerNight": 8500,
+    "rating": 4.5,
+    "safetyScore": 96,
+    "notes": "Near Arab Street, Bugis, and MRT stations.",
+    "category": "Mid-Range",
+    "image": "https://images.unsplash.com/photo-1445019980597-93fa8acb246c",
+    "link": "https://www.fareasthospitality.com"
+  },
+  {
+    "name": "Park Regis Singapore",
+    "pricePerNight": 9800,
+    "rating": 4.6,
+    "safetyScore": 97,
+    "notes": "Close to Clarke Quay and Marina Bay.",
+    "category": "Mid-Range",
+    "image": "https://images.unsplash.com/photo-1445019980597-93fa8acb246c",
+    "link": "https://www.parkregissingapore.com"
+  },
+  {
+    "name": "Pan Pacific Singapore",
+    "pricePerNight": 16000,
+    "rating": 4.8,
+    "safetyScore": 99,
+    "notes": "Luxury stay near Marina Bay Sands.",
+    "category": "Premium",
+    "image": "https://images.unsplash.com/photo-1522708323590-d24dbb6b0267",
+    "link": "https://www.panpacific.com"
+  },
+  {
+    "name": "Swissotel The Stamford",
+    "pricePerNight": 18000,
+    "rating": 4.8,
+    "safetyScore": 99,
+    "notes": "One of the tallest hotels in Southeast Asia.",
+    "category": "Premium",
+    "image": "https://images.unsplash.com/photo-1522708323590-d24dbb6b0267",
+    "link": "https://www.swissotel.com"
+  },
+  {
+    "name": "Marina Bay Sands",
+    "pricePerNight": 28000,
+    "rating": 4.9,
+    "safetyScore": 100,
+    "notes": "Singapore's most iconic luxury hotel.",
+    "category": "Premium",
+    "image": "https://images.unsplash.com/photo-1578683010236-d716f9a3f461",
+    "link": "https://www.marinabaysands.com"
+  },
+  {
+    "name": "The Fullerton Hotel",
+    "pricePerNight": 22000,
+    "rating": 4.9,
+    "safetyScore": 99,
+    "notes": "Historic luxury hotel overlooking Marina Bay.",
+    "category": "Premium",
+    "image": "https://images.unsplash.com/photo-1578683010236-d716f9a3f461",
+    "link": "https://www.fullertonhotels.com"
+  },
+  {
+    "name": "Raffles Singapore",
+    "pricePerNight": 45000,
+    "rating": 5.0,
+    "safetyScore": 100,
+    "notes": "Legendary heritage luxury hotel.",
+    "category": "Premium",
+    "image": "https://images.unsplash.com/photo-1578683010236-d716f9a3f461",
+    "link": "https://www.raffles.com"
+  },
+  {
+    "name": "Conrad Centennial Singapore",
+    "pricePerNight": 19000,
+    "rating": 4.8,
+    "safetyScore": 99,
+    "notes": "Luxury business and leisure hotel.",
+    "category": "Premium",
+    "image": "https://images.unsplash.com/photo-1578683010236-d716f9a3f461",
+    "link": "https://www.hilton.com"
+  },
+  {
+    "name": "Carlton Hotel Singapore",
+    "pricePerNight": 11000,
+    "rating": 4.7,
+    "safetyScore": 98,
+    "notes": "Central location near City Hall MRT.",
+    "category": "Mid-Range",
+    "image": "https://images.unsplash.com/photo-1445019980597-93fa8acb246c",
+    "link": "https://www.carltonhotel.sg"
+  },
+  {
+    "name": "Mercure Singapore Bugis",
+    "pricePerNight": 9500,
+    "rating": 4.5,
+    "safetyScore": 97,
+    "notes": "Stylish stay in the Bugis district.",
+    "category": "Mid-Range",
+    "image": "https://images.unsplash.com/photo-1445019980597-93fa8acb246c",
+    "link": "https://all.accor.com"
+  },
+  {
+    "name": "Hotel Mi Singapore",
+    "pricePerNight": 5200,
+    "rating": 4.4,
+    "safetyScore": 96,
+    "notes": "Affordable hotel near Bencoolen MRT.",
+    "category": "Budget",
+    "image": "https://images.unsplash.com/photo-1564501049412-61c2a3083791",
+    "link": "https://www.hotelmi.com"
+  },
+  {
+    "name": "Champion Hotel City",
+    "pricePerNight": 4700,
+    "rating": 4.3,
+    "safetyScore": 95,
+    "notes": "Good value stay close to Chinatown.",
+    "category": "Budget",
+    "image": "https://images.unsplash.com/photo-1564501049412-61c2a3083791",
+    "link": "https://www.championhotel.com.sg"
+  }
+]

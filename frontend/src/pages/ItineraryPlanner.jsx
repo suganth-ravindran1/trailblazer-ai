@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { useParams, Link, useNavigate } from 'react-router-dom';
 import api from '../services/api';
+import { getWeather } from "../services/weatherService";
 import { getHotels } from "../services/hotelService";
 import {
   Calendar,
@@ -10,6 +11,7 @@ import {
   Trash2,
   Plus,
   Utensils,
+  Shield,
   Hotel,
   ShieldCheck,
   TrendingDown,
@@ -25,6 +27,7 @@ import {
   Compass
 } from 'lucide-react';
 
+import jsPDF from "jspdf";
 const ItineraryPlanner = () => {
   const { id } = useParams();
   const navigate = useNavigate();
@@ -32,6 +35,7 @@ const ItineraryPlanner = () => {
   // Core State
   const [trip, setTrip] = useState(null);
   const [loading, setLoading] = useState(true);
+  const [weather, setWeather] = useState(null);
   const [error, setError] = useState('');
   
   // Active states
@@ -66,6 +70,58 @@ const ItineraryPlanner = () => {
   ];
 
   // Fetch Trip Details on Mount
+
+  const exportPDF = () => {
+      const doc = new jsPDF();
+doc.setFontSize(18);
+
+doc.text(
+  trip.title,
+  10,
+  15
+);
+
+doc.setFontSize(12);
+
+doc.text(
+  `Destination: ${trip.destination}`,
+  10,
+  25
+);
+
+let y = 40;
+
+trip.itinerary?.forEach((day) => {
+
+  doc.setFontSize(14);
+
+doc.text(
+  `Day ${day.dayNumber}`,
+  10,
+  y
+);
+
+y += 10;
+
+day.activities.forEach((activity) => {
+  doc.setFontSize(10);
+
+doc.text(
+  `${activity.timeOfDay}: ${activity.title}`,
+  15,
+  y
+);
+
+y += 8;
+
+});
+
+y += 10;
+});
+
+doc.save(`${trip.title}.pdf`);
+
+};
   const fetchTripDetails = async () => {
     try {
       const response = await api.get(`/api/trips/${id}`);
@@ -74,6 +130,9 @@ const ItineraryPlanner = () => {
   const tripData = response.data.trip;
 
   setTrip(tripData);
+
+  console.log("TRIP DATA:", tripData);
+console.log("INSIGHTS:", tripData.soloTravelerInsights);
 
   try {
     const destination =
@@ -102,6 +161,32 @@ setHotels(hotelData);
     }
   }, [id]);
 
+
+  useEffect(() => {
+
+  const loadWeather = async () => {
+
+    try {
+
+      const data =
+        await getWeather(
+          52.5200,
+          13.4050
+        );
+
+      setWeather(data);
+
+    } catch (err) {
+
+      console.log(err);
+
+    }
+
+  };
+
+  loadWeather();
+
+}, []);
   // Stepper loop for AI generation loader
   useEffect(() => {
     let interval;
@@ -266,6 +351,25 @@ setHotels(hotelData);
           <h1 className="font-display font-black text-2xl md:text-3xl text-slate-100 tracking-wide mt-1.5 flex items-center gap-2">
             {trip.title}
           </h1>
+
+          {weather && (
+  <div className="mt-3 flex items-center gap-4 text-sm text-slate-300">
+    <span>
+      🌤 {weather.temperature_2m}°C
+    </span>
+
+    <span>
+      💨 {weather.wind_speed_10m} km/h
+    </span>
+  </div>
+)}
+
+<button
+  onClick={exportPDF}
+  className="mt-3 px-4 py-2 rounded-lg bg-brand-primary text-brand-dark font-bold text-xs"
+>
+  📄 Export PDF
+</button>
           <div className="flex flex-wrap gap-x-4 gap-y-1.5 text-xs text-slate-400 font-semibold mt-2">
             <span className="flex items-center gap-1.5">
               <MapPin className="h-3.5 w-3.5 text-brand-primary" /> {trip.destination}
@@ -484,6 +588,7 @@ setHotels(hotelData);
                   { id: 'recommendations', label: 'AI Recommend', icon: Sparkles },
                   { id: 'hostels', label: 'Hostels', icon: Hotel },
                   { id: 'food', label: 'Food Spot', icon: Utensils },
+                  { id: 'insights', label: 'Insights', icon: Shield },
                   { id: 'notes', label: 'Trip Notes', icon: FileText }
                 ].map((tab) => (
                   <button
@@ -530,6 +635,34 @@ setHotels(hotelData);
                 </div>
               )}
 
+              {/* ================= INSIGHTS TAB ================= */}
+{activeTab === 'insights' && (
+  <div className="space-y-4 animate-fade-in">
+
+    <div className="flex items-center justify-between border-b border-white/5 pb-2">
+      <span className="text-[10px] font-bold text-brand-muted uppercase tracking-widest">
+        Solo Traveler Insights
+      </span>
+    </div>
+
+    {trip?.soloTravelerInsights?.map((item, idx) => (
+      <div
+        key={idx}
+        className="p-4 rounded-xl glass-panel border border-white/5"
+      >
+        <h4 className="font-bold text-brand-primary text-xs">
+          🛡 Travel Insight
+        </h4>
+
+        <p className="text-xs text-slate-400 mt-2">
+          {item.insight}
+        </p>
+      </div>
+    ))}
+
+  </div>
+)}
+
               {/* ================= TAB 2: SUGGESTED HOSTELS ================= */}
               {activeTab === 'hostels' && (
                 <div className="space-y-4 animate-fade-in">
@@ -548,13 +681,34 @@ setHotels(hotelData);
 />
 
 <div className="flex justify-between items-start">
-  <h4 className="font-display font-extrabold text-xs text-slate-200">
-    {hostel.name}
-  </h4>
+  <div>
+    <h4 className="font-display font-extrabold text-xs text-slate-200">
+      {hostel.name}
+    </h4>
+
+    <span
+      className={`inline-block mt-1 px-2 py-0.5 rounded-full text-[8px] font-bold uppercase tracking-wider ${
+      hostel.category?.trim() === "Budget"
+          ? "bg-green-500/20 text-green-400"
+          : hostel.category === "Mid-Range"
+          ? "bg-yellow-500/20 text-yellow-400"
+          : "bg-red-500/20 text-red-400"
+      }`}
+    >
+   {hostel.category?.trim() === "Budget" && "🟢 Budget"}
+{hostel.category?.trim() === "Mid-Range" && "🟡 Mid Range"}
+{hostel.category?.trim() === "Luxury" && "🔴 Luxury"}
+    </span>
+  </div>
 
   <span className="text-[9px] font-bold text-brand-secondary">
     ₹{hostel.pricePerNight}/n
   </span>
+      {/* TEMP DEBUG */}
+    <p className="text-red-400 text-xs">
+      {hostel.category}
+    </p>
+  
 </div>
 
                       <div className="flex items-center gap-3 text-[9px] font-bold uppercase tracking-wider">
@@ -608,7 +762,7 @@ saveTripUpdates(updatedTrip);
                 <div className="space-y-4 animate-fade-in">
                   <div className="flex items-center justify-between border-b border-white/5 pb-2">
                     <span className="text-[10px] font-bold text-brand-muted uppercase tracking-widest">
-                      local budget dining
+                      Traveler Food Picks
                     </span>
                   </div>
 
@@ -616,15 +770,41 @@ saveTripUpdates(updatedTrip);
                     <div key={fIdx} className="p-4 rounded-xl glass-panel border border-white/5 space-y-2">
                       <div className="flex justify-between items-start">
                         <h4 className="font-display font-extrabold text-xs text-slate-200 line-clamp-1">{rest.name}</h4>
-                        <span className="text-[9px] font-bold text-amber-400">{rest.priceTier}</span>
+                       <span
+  className={`px-2 py-1 rounded-full text-[8px] font-bold uppercase tracking-wider ${
+    rest.priceTier === "Under ₹100"
+      ? "bg-green-500/20 text-green-400"
+      : rest.priceTier === "Under ₹200"
+      ? "bg-yellow-500/20 text-yellow-400"
+      : rest.priceTier === "Under ₹500"
+      ? "bg-orange-500/20 text-orange-400"
+      : "bg-red-500/20 text-red-400"
+  }`}
+>
+  {rest.priceTier}
+</span>
                       </div>
 
                       <div className="flex items-center gap-3 text-[9px] font-bold uppercase tracking-wider">
-                        <span className="text-slate-400">Rating: {rest.rating} ★</span>
-                        <span className="text-brand-primary">{rest.cuisine}</span>
+                        <span className="text-slate-400">
+  ⭐ {rest.rating || 4.5}
+</span>
+                        <span className="text-brand-primary">
+  {rest.cuisine || "Local Cuisine"}
+</span>
                       </div>
+<p className="text-[10px] text-slate-400 leading-relaxed font-semibold">
+  {rest.notes || "Popular local food destination recommended for travelers."}
+</p>
 
-                      <p className="text-[10px] text-slate-400 leading-relaxed font-semibold">{rest.notes}</p>
+<a
+  href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(rest.name)}`}
+  target="_blank"
+  rel="noopener noreferrer"
+  className="inline-flex items-center gap-1 text-[10px] font-bold text-brand-primary hover:text-brand-accent transition-colors"
+>
+  🗺 View on Map
+</a>
                     </div>
                   ))}
                 </div>

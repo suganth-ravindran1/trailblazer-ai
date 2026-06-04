@@ -1,0 +1,205 @@
+[
+  {
+    "name": "Kos One Hostel Canggu",
+    "pricePerNight": 1800,
+    "rating": 4.5,
+    "safetyScore": 94,
+    "notes": "Popular hostel among surfers and digital nomads.",
+    "category": "Budget",
+    "image": "https://images.unsplash.com/photo-1551882547-ff40c63fe5fa",
+    "link": "https://www.booking.com"
+  },
+  {
+    "name": "The Farm Hostel Canggu",
+    "pricePerNight": 1700,
+    "rating": 4.6,
+    "safetyScore": 94,
+    "notes": "Social hostel with pool and coworking spaces.",
+    "category": "Budget",
+    "image": "https://images.unsplash.com/photo-1564501049412-61c2a3083791",
+    "link": "https://www.booking.com"
+  },
+  {
+    "name": "Puri Garden Hotel Ubud",
+    "pricePerNight": 2200,
+    "rating": 4.7,
+    "safetyScore": 95,
+    "notes": "Backpacker favorite near Ubud attractions.",
+    "category": "Budget",
+    "image": "https://images.unsplash.com/photo-1551882547-ff40c63fe5fa",
+    "link": "https://www.booking.com"
+  },
+  {
+    "name": "M Boutique Hostel",
+    "pricePerNight": 1500,
+    "rating": 4.4,
+    "safetyScore": 93,
+    "notes": "Affordable stay in Seminyak.",
+    "category": "Budget",
+    "image": "https://images.unsplash.com/photo-1564501049412-61c2a3083791",
+    "link": "https://www.booking.com"
+  },
+  {
+    "name": "Cara Cara Inn Kuta",
+    "pricePerNight": 1900,
+    "rating": 4.5,
+    "safetyScore": 94,
+    "notes": "Budget-friendly stay near Kuta Beach.",
+    "category": "Budget",
+    "image": "https://images.unsplash.com/photo-1551882547-ff40c63fe5fa",
+    "link": "https://www.booking.com"
+  },
+
+  {
+    "name": "The Haven Bali Seminyak",
+    "pricePerNight": 6500,
+    "rating": 4.5,
+    "safetyScore": 96,
+    "notes": "Modern hotel near Seminyak Beach.",
+    "category": "Mid-Range",
+    "image": "https://images.unsplash.com/photo-1445019980597-93fa8acb246c",
+    "link": "https://www.thehavenbali.com"
+  },
+  {
+    "name": "Aston Canggu Beach Resort",
+    "pricePerNight": 7200,
+    "rating": 4.6,
+    "safetyScore": 96,
+    "notes": "Popular resort close to surfing spots.",
+    "category": "Mid-Range",
+    "image": "https://images.unsplash.com/photo-1445019980597-93fa8acb246c",
+    "link": "https://www.astonhotelsinternational.com"
+  },
+  {
+    "name": "Adiwana Monkey Forest",
+    "pricePerNight": 7800,
+    "rating": 4.7,
+    "safetyScore": 97,
+    "notes": "Boutique hotel near Ubud Monkey Forest.",
+    "category": "Mid-Range",
+    "image": "https://images.unsplash.com/photo-1445019980597-93fa8acb246c",
+    "link": "https://adiwanahotels.com"
+  },
+  {
+    "name": "Swiss-Belresort Watu Jimbar",
+    "pricePerNight": 6900,
+    "rating": 4.5,
+    "safetyScore": 96,
+    "notes": "Comfortable resort in Sanur.",
+    "category": "Mid-Range",
+    "image": "https://images.unsplash.com/photo-1445019980597-93fa8acb246c",
+    "link": "https://www.swiss-belhotel.com"
+  },
+  {
+    "name": "The Bene Hotel Kuta",
+    "pricePerNight": 6200,
+    "rating": 4.4,
+    "safetyScore": 95,
+    "notes": "Modern hotel near Kuta nightlife.",
+    "category": "Mid-Range",
+    "image": "https://images.unsplash.com/photo-1445019980597-93fa8acb246c",
+    "link": "https://www.thebenehotel.com"
+  },
+
+  {
+    "name": "Ayana Resort Bali",
+    "pricePerNight": 22000,
+    "rating": 4.9,
+    "safetyScore": 99,
+    "notes": "Iconic luxury cliffside resort.",
+    "category": "Premium",
+    "image": "https://images.unsplash.com/photo-1578683010236-d716f9a3f461",
+    "link": "https://www.ayana.com"
+  },
+  {
+    "name": "The Mulia Bali",
+    "pricePerNight": 26000,
+    "rating": 4.9,
+    "safetyScore": 99,
+    "notes": "One of Bali's most luxurious beach resorts.",
+    "category": "Premium",
+    "image": "https://images.unsplash.com/photo-1578683010236-d716f9a3f461",
+    "link": "https://www.themulia.com"
+  },
+  {
+    "name": "Four Seasons Jimbaran Bay",
+    "pricePerNight": 35000,
+    "rating": 5.0,
+    "safetyScore": 100,
+    "notes": "World-famous luxury resort with private villas.",
+    "category": "Premium",
+    "image": "https://images.unsplash.com/photo-1578683010236-d716f9a3f461",
+    "link": "https://www.fourseasons.com"
+  },
+  {
+    "name": "Alila Villas Uluwatu",
+    "pricePerNight": 38000,
+    "rating": 5.0,
+    "safetyScore": 100,
+    "notes": "Luxury clifftop villas with ocean views.",
+    "category": "Premium",
+    "image": "https://images.unsplash.com/photo-1578683010236-d716f9a3f461",
+    "link": "https://www.alilahotels.com"
+  },
+  {
+    "name": "COMO Uma Ubud",
+    "pricePerNight": 24000,
+    "rating": 4.9,
+    "safetyScore": 99,
+    "notes": "Premium wellness retreat in Ubud.",
+    "category": "Premium",
+    "image": "https://images.unsplash.com/photo-1578683010236-d716f9a3f461",
+    "link": "https://www.comohotels.com"
+  },
+
+  {
+    "name": "In Da Lodge Ubud",
+    "pricePerNight": 1600,
+    "rating": 4.3,
+    "safetyScore": 92,
+    "notes": "Backpacker hostel near central Ubud.",
+    "category": "Budget",
+    "image": "https://images.unsplash.com/photo-1564501049412-61c2a3083791",
+    "link": "https://www.booking.com"
+  },
+  {
+    "name": "Bali Bobo Hostel",
+    "pricePerNight": 1400,
+    "rating": 4.2,
+    "safetyScore": 91,
+    "notes": "Affordable accommodation in Canggu.",
+    "category": "Budget",
+    "image": "https://images.unsplash.com/photo-1564501049412-61c2a3083791",
+    "link": "https://www.booking.com"
+  },
+  {
+    "name": "Koa D'Surfer Hotel",
+    "pricePerNight": 7100,
+    "rating": 4.5,
+    "safetyScore": 95,
+    "notes": "Popular among surfers in Uluwatu.",
+    "category": "Mid-Range",
+    "image": "https://images.unsplash.com/photo-1445019980597-93fa8acb246c",
+    "link": "https://www.booking.com"
+  },
+  {
+    "name": "The Lokha Ubud",
+    "pricePerNight": 7600,
+    "rating": 4.6,
+    "safetyScore": 96,
+    "notes": "Peaceful retreat surrounded by nature.",
+    "category": "Mid-Range",
+    "image": "https://images.unsplash.com/photo-1445019980597-93fa8acb246c",
+    "link": "https://www.thelokhaubud.com"
+  },
+  {
+    "name": "The St. Regis Bali Resort",
+    "pricePerNight": 42000,
+    "rating": 5.0,
+    "safetyScore": 100,
+    "notes": "Ultra-luxury beachfront resort in Nusa Dua.",
+    "category": "Premium",
+    "image": "https://images.unsplash.com/photo-1578683010236-d716f9a3f461",
+    "link": "https://www.marriott.com"
+  }
+]

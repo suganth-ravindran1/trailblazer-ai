@@ -94,6 +94,32 @@ const Discovery = () => {
     fetchTrips();
   }, []);
 
+  useEffect(() => {
+
+  const loadWeather = async () => {
+
+    try {
+
+      const data =
+        await getWeather(
+          52.5200,
+          13.4050
+        );
+
+      setWeather(data);
+
+    } catch (err) {
+
+      console.log(err);
+
+    }
+
+  };
+
+  loadWeather();
+
+}, []);
+
   const handleSearchSubmit = (e) => {
     e.preventDefault();
     if (destination.trim()) {

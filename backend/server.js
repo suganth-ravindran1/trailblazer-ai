@@ -1,6 +1,8 @@
 const express = require('express');
 const cors = require('cors');
 require('dotenv').config();
+const weatherRoutes =
+require("./routes/weatherRoutes");
 
 const connectDB = require('./config/db');
 const authRoutes = require('./routes/authRoutes');
@@ -36,7 +38,7 @@ app.use('/api/discovery', discoveryRoutes);
 const hotelRoutes = require("./routes/hotelRoutes");
 
 app.use("/api/hotels", hotelRoutes);
-
+app.use("/api/weather", weatherRoutes);
 // Health check endpoint
 app.get('/health', (req, res) => {
   res.json({ status: 'OK', message: 'SoloTravel AI API is fully operational' });

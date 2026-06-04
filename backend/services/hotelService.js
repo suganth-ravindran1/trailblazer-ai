@@ -3,6 +3,15 @@ const london = require("../hotels/london.json");
 const paris = require("../hotels/paris.json");
 const rome = require("../hotels/rome.json");
 const madrid = require("../hotels/madrid.json");
+const dubai = require("../hotels/dubai.json");
+const bangkok = require("../hotels/bangkok.json");
+const kerala = require("../hotels/kerala.json");
+const kashmir = require("../hotels/kashmir.json");
+const manali = require("../hotels/manali.json");
+const singapore = require("../hotels/singapore.json");
+const tokyo = require("../hotels/tokyo.json");
+const bali = require("../hotels/bali.json");
+const vietnam = require("../hotels/vietnam.json");
 
 const getHotels = async (city) => {
 
@@ -16,33 +25,62 @@ const getHotels = async (city) => {
   hotels = berlin;
   break;
 
+  case "kashmir":
+  hotels = kashmir;
+  break;
+
+
+ case "tokyo":
+case "japan":
+  hotels = tokyo;
+  break;
+
+case "bangkok":
+case "thailand":
+  hotels = bangkok;
+  break;
+
+case "bali":
+case "indonesia":
+  hotels = bali;
+  break;
+
+case "hanoi":
+case "vietnam":
+case "saigon":
+case "ho chi minh city":
+  hotels = vietnam;
+  break;
+
+  case "singapore":
+  hotels = singapore;
+  break;
+
    case "london":
   hotels = london;
   break;
 
-    case "paris":
-      hotels = [
-        ...paris.airbnbHotels,
-        ...paris.bookingHotels,
-        ...paris.hotelsComHotels
-      ];
-      break;
+  case "kerala":
+  hotels = kerala;
+  break;
 
-    case "rome":
-      hotels = [
-        ...rome.airbnbHotels,
-        ...rome.bookingHotels,
-        ...rome.hotelsComHotels
-      ];
-      break;
+   case "paris":
+  hotels = paris;
+  break;
+
+   case "rome":
+  hotels = rome;
+  break;
+
+  case "dubai":
+  case "uae":
+  case "united arab emirates":
+  hotels = dubai;
+  break;
 
     case "madrid":
-      hotels = [
-        ...madrid.airbnbHotels,
-        ...madrid.bookingHotels,
-        ...madrid.hotelsComHotels
-      ];
-      break;
+  hotels = madrid;
+  break;
 
     default:
       return [];

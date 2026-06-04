@@ -1,0 +1,202 @@
+[
+  {
+    "name": "UNPLAN Shinjuku",
+    "pricePerNight": 2200,
+    "rating": 4.5,
+    "safetyScore": 96,
+    "notes": "Popular backpacker hostel in central Shinjuku.",
+    "category": "Budget",
+    "image": "https://images.unsplash.com/photo-1551882547-ff40c63fe5fa",
+    "link": "https://unplan.jp"
+  },
+  {
+    "name": "Khaosan Tokyo Kabuki",
+    "pricePerNight": 2000,
+    "rating": 4.4,
+    "safetyScore": 95,
+    "notes": "Affordable hostel near Asakusa attractions.",
+    "category": "Budget",
+    "image": "https://images.unsplash.com/photo-1564501049412-61c2a3083791",
+    "link": "https://khaosan-tokyo.com"
+  },
+  {
+    "name": "Sakura Hostel Asakusa",
+    "pricePerNight": 1800,
+    "rating": 4.3,
+    "safetyScore": 95,
+    "notes": "Popular among international travelers.",
+    "category": "Budget",
+    "image": "https://images.unsplash.com/photo-1551882547-ff40c63fe5fa",
+    "link": "https://www.sakura-hostel.co.jp"
+  },
+  {
+    "name": "Wise Owl Hostels Tokyo",
+    "pricePerNight": 2400,
+    "rating": 4.5,
+    "safetyScore": 96,
+    "notes": "Modern hostel with excellent transport access.",
+    "category": "Budget",
+    "image": "https://images.unsplash.com/photo-1564501049412-61c2a3083791",
+    "link": "https://wiseowlhostels.com"
+  },
+  {
+    "name": "Imano Tokyo Hostel",
+    "pricePerNight": 2500,
+    "rating": 4.4,
+    "safetyScore": 95,
+    "notes": "Convenient location near Shinjuku.",
+    "category": "Budget",
+    "image": "https://images.unsplash.com/photo-1551882547-ff40c63fe5fa",
+    "link": "https://imano.jp"
+  },
+  {
+    "name": "Hotel Gracery Shinjuku",
+    "pricePerNight": 8500,
+    "rating": 4.6,
+    "safetyScore": 97,
+    "notes": "Famous Godzilla-themed hotel in Shinjuku.",
+    "category": "Mid-Range",
+    "image": "https://images.unsplash.com/photo-1445019980597-93fa8acb246c",
+    "link": "https://gracery.com"
+  },
+  {
+    "name": "Tokyu Stay Shinjuku",
+    "pricePerNight": 9200,
+    "rating": 4.6,
+    "safetyScore": 97,
+    "notes": "Excellent choice for long stays.",
+    "category": "Mid-Range",
+    "image": "https://images.unsplash.com/photo-1445019980597-93fa8acb246c",
+    "link": "https://www.tokyustay.co.jp"
+  },
+  {
+    "name": "Daiwa Roynet Hotel Ginza",
+    "pricePerNight": 9800,
+    "rating": 4.7,
+    "safetyScore": 98,
+    "notes": "Comfortable stay in Ginza district.",
+    "category": "Mid-Range",
+    "image": "https://images.unsplash.com/photo-1445019980597-93fa8acb246c",
+    "link": "https://www.daiwaroynet.jp"
+  },
+  {
+    "name": "Mitsui Garden Hotel Ueno",
+    "pricePerNight": 10500,
+    "rating": 4.7,
+    "safetyScore": 98,
+    "notes": "Close to Ueno Park and museums.",
+    "category": "Mid-Range",
+    "image": "https://images.unsplash.com/photo-1445019980597-93fa8acb246c",
+    "link": "https://www.gardenhotels.co.jp"
+  },
+  {
+    "name": "Richmond Hotel Asakusa",
+    "pricePerNight": 8900,
+    "rating": 4.5,
+    "safetyScore": 97,
+    "notes": "Great location near Senso-ji Temple.",
+    "category": "Mid-Range",
+    "image": "https://images.unsplash.com/photo-1445019980597-93fa8acb246c",
+    "link": "https://richmondhotel.jp"
+  },
+  {
+    "name": "Park Hotel Tokyo",
+    "pricePerNight": 18000,
+    "rating": 4.8,
+    "safetyScore": 99,
+    "notes": "Luxury hotel with stunning city skyline views.",
+    "category": "Premium",
+    "image": "https://images.unsplash.com/photo-1578683010236-d716f9a3f461",
+    "link": "https://parkhoteltokyo.com"
+  },
+  {
+    "name": "The Prince Gallery Tokyo",
+    "pricePerNight": 22000,
+    "rating": 4.9,
+    "safetyScore": 99,
+    "notes": "Premium luxury stay in central Tokyo.",
+    "category": "Premium",
+    "image": "https://images.unsplash.com/photo-1578683010236-d716f9a3f461",
+    "link": "https://www.princehotels.com"
+  },
+  {
+    "name": "Conrad Tokyo",
+    "pricePerNight": 26000,
+    "rating": 4.9,
+    "safetyScore": 100,
+    "notes": "Luxury hotel overlooking Tokyo Bay.",
+    "category": "Premium",
+    "image": "https://images.unsplash.com/photo-1578683010236-d716f9a3f461",
+    "link": "https://www.hilton.com"
+  },
+  {
+    "name": "The Ritz-Carlton Tokyo",
+    "pricePerNight": 32000,
+    "rating": 5.0,
+    "safetyScore": 100,
+    "notes": "One of Tokyo's most luxurious hotels.",
+    "category": "Premium",
+    "image": "https://images.unsplash.com/photo-1578683010236-d716f9a3f461",
+    "link": "https://www.ritzcarlton.com"
+  },
+  {
+    "name": "Mandarin Oriental Tokyo",
+    "pricePerNight": 30000,
+    "rating": 5.0,
+    "safetyScore": 100,
+    "notes": "Award-winning luxury hotel in Nihonbashi.",
+    "category": "Premium",
+    "image": "https://images.unsplash.com/photo-1578683010236-d716f9a3f461",
+    "link": "https://www.mandarinoriental.com"
+  },
+  {
+    "name": "Aman Tokyo",
+    "pricePerNight": 45000,
+    "rating": 5.0,
+    "safetyScore": 100,
+    "notes": "Ultra-luxury experience with Japanese aesthetics.",
+    "category": "Premium",
+    "image": "https://images.unsplash.com/photo-1578683010236-d716f9a3f461",
+    "link": "https://www.aman.com"
+  },
+  {
+    "name": "Shibuya Excel Hotel Tokyu",
+    "pricePerNight": 11500,
+    "rating": 4.7,
+    "safetyScore": 98,
+    "notes": "Overlooks the famous Shibuya Crossing.",
+    "category": "Mid-Range",
+    "image": "https://images.unsplash.com/photo-1445019980597-93fa8acb246c",
+    "link": "https://www.tokyuhotels.co.jp"
+  },
+  {
+    "name": "JR Kyushu Hotel Blossom Shinjuku",
+    "pricePerNight": 10800,
+    "rating": 4.7,
+    "safetyScore": 98,
+    "notes": "Popular modern hotel near Shinjuku Station.",
+    "category": "Mid-Range",
+    "image": "https://images.unsplash.com/photo-1445019980597-93fa8acb246c",
+    "link": "https://www.jrk-hotels.co.jp"
+  },
+  {
+    "name": "Grids Tokyo Ueno Hotel",
+    "pricePerNight": 2700,
+    "rating": 4.4,
+    "safetyScore": 95,
+    "notes": "Budget stay close to Ueno attractions.",
+    "category": "Budget",
+    "image": "https://images.unsplash.com/photo-1564501049412-61c2a3083791",
+    "link": "https://grids-hostel.com"
+  },
+  {
+    "name": "Plat Hostel Keikyu Asakusa",
+    "pricePerNight": 2100,
+    "rating": 4.3,
+    "safetyScore": 94,
+    "notes": "Affordable and convenient for sightseeing.",
+    "category": "Budget",
+    "image": "https://images.unsplash.com/photo-1564501049412-61c2a3083791",
+    "link": "https://plat-hostel-keikyu.com"
+  }
+]

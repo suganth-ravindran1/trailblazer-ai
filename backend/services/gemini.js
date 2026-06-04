@@ -31,8 +31,9 @@ console.log(
     )
     .map(m => m.id)
 );
-    const OPENROUTER_API_KEY = process.env.OPENROUTER_API_KEY;
    
+const OPENROUTER_API_KEY = process.env.OPENROUTER_API_KEY;
+   console.log("API KEY EXISTS:", !!OPENROUTER_API_KEY);
 
   const prompt = `
 Return ONLY valid JSON.
@@ -65,6 +66,14 @@ Group nearby attractions together and minimize travel time.
 6. Assume traveler uses public transport and walking whenever possible.
 
 Avoid repeating attractions across days.
+Generate 3 soloTravelerInsights.
+
+Examples:
+- Safest areas at night
+- Common tourist scams
+- Public transport tips
+- Best time to visit attractions
+- Solo traveler safety advice
 
 The itinerary should focus on attractions and experiences, not meals.
 
@@ -160,6 +169,9 @@ console.log(fixedText);
 parsedData = JSON.parse(fixedText);
 
 parsedData.restaurants = parsedData.restaurants || [];
+parsedData.soloTravelerInsights =
+parsedData.soloTravelerInsights || [];
+
 const validTiers = [
   "Under ₹100",
   "Under ₹200",
@@ -269,6 +281,15 @@ console.log(JSON.stringify(parsedData.restaurants, null, 2));
 
 console.log("AI RECOMMENDATIONS:");
 console.log(JSON.stringify(parsedData.aiRecommendations, null, 2));
+
+console.log("SOLO INSIGHTS:");
+console.log(
+  JSON.stringify(
+    parsedData.soloTravelerInsights,
+    null,
+    2
+  )
+);
 
 console.log("SOLO TRAVELER INSIGHTS:");
 console.log(JSON.stringify(parsedData.soloTravelerInsights, null, 2));

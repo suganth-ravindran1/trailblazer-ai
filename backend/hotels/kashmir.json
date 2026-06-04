@@ -1,0 +1,203 @@
+[
+  {
+    "name": "Zostel Srinagar",
+    "pricePerNight": 1800,
+    "rating": 4.5,
+    "safetyScore": 92,
+    "notes": "Backpacker-friendly hostel near Dal Lake.",
+    "category": "Budget",
+    "image": "https://images.unsplash.com/photo-1551882547-ff40c63fe5fa",
+    "link": "https://www.zostel.com"
+  },
+  {
+    "name": "Houseboat New Gulistan",
+    "pricePerNight": 2200,
+    "rating": 4.4,
+    "safetyScore": 91,
+    "notes": "Affordable houseboat experience on Dal Lake.",
+    "category": "Budget",
+    "image": "https://images.unsplash.com/photo-1564501049412-61c2a3083791",
+    "link": "https://www.booking.com"
+  },
+  {
+    "name": "Young Bombay Houseboat",
+    "pricePerNight": 2500,
+    "rating": 4.5,
+    "safetyScore": 92,
+    "notes": "Popular among solo travelers and couples.",
+    "category": "Budget",
+    "image": "https://images.unsplash.com/photo-1551882547-ff40c63fe5fa",
+    "link": "https://www.booking.com"
+  },
+  {
+    "name": "Hotel Pine Spring Gulmarg",
+    "pricePerNight": 5800,
+    "rating": 4.5,
+    "safetyScore": 95,
+    "notes": "Comfortable stay close to Gulmarg attractions.",
+    "category": "Mid-Range",
+    "image": "https://images.unsplash.com/photo-1445019980597-93fa8acb246c",
+    "link": "https://www.booking.com"
+  },
+  {
+    "name": "The Vintage Gulmarg",
+    "pricePerNight": 7600,
+    "rating": 4.6,
+    "safetyScore": 96,
+    "notes": "Mountain-view hotel with premium facilities.",
+    "category": "Mid-Range",
+    "image": "https://images.unsplash.com/photo-1445019980597-93fa8acb246c",
+    "link": "https://www.thevintagegulmarg.com"
+  },
+  {
+    "name": "Fortune Resort Heevan Srinagar",
+    "pricePerNight": 8200,
+    "rating": 4.6,
+    "safetyScore": 96,
+    "notes": "Modern resort with scenic Kashmir views.",
+    "category": "Mid-Range",
+    "image": "https://images.unsplash.com/photo-1445019980597-93fa8acb246c",
+    "link": "https://www.itchotels.com"
+  },
+  {
+    "name": "Welcomhotel Pine N Peak Pahalgam",
+    "pricePerNight": 14500,
+    "rating": 4.8,
+    "safetyScore": 98,
+    "notes": "Luxury mountain retreat in Pahalgam.",
+    "category": "Premium",
+    "image": "https://images.unsplash.com/photo-1578683010236-d716f9a3f461",
+    "link": "https://www.itchotels.com"
+  },
+  {
+    "name": "The Khyber Himalayan Resort",
+    "pricePerNight": 24000,
+    "rating": 4.9,
+    "safetyScore": 99,
+    "notes": "One of India's most famous luxury mountain resorts.",
+    "category": "Premium",
+    "image": "https://images.unsplash.com/photo-1578683010236-d716f9a3f461",
+    "link": "https://www.khyberhotels.com"
+  },
+  {
+    "name": "Vivanta Dal View Srinagar",
+    "pricePerNight": 21000,
+    "rating": 4.9,
+    "safetyScore": 99,
+    "notes": "Premium stay overlooking Dal Lake.",
+    "category": "Premium",
+    "image": "https://images.unsplash.com/photo-1578683010236-d716f9a3f461",
+    "link": "https://www.tajhotels.com"
+  },
+  {
+    "name": "Radisson Srinagar",
+    "pricePerNight": 12000,
+    "rating": 4.7,
+    "safetyScore": 97,
+    "notes": "Trusted international hotel chain in Srinagar.",
+    "category": "Premium",
+    "image": "https://images.unsplash.com/photo-1578683010236-d716f9a3f461",
+    "link": "https://www.radissonhotels.com"
+  },
+
+  {
+    "name": "Hotel Grand Mumtaz",
+    "pricePerNight": 6500,
+    "rating": 4.4,
+    "safetyScore": 94,
+    "notes": "Comfortable hotel near Srinagar city center.",
+    "category": "Mid-Range",
+    "image": "https://images.unsplash.com/photo-1445019980597-93fa8acb246c",
+    "link": "https://www.booking.com"
+  },
+  {
+    "name": "Hotel Akbar Srinagar",
+    "pricePerNight": 4200,
+    "rating": 4.3,
+    "safetyScore": 92,
+    "notes": "Affordable family-friendly accommodation.",
+    "category": "Budget",
+    "image": "https://images.unsplash.com/photo-1564501049412-61c2a3083791",
+    "link": "https://www.booking.com"
+  },
+  {
+    "name": "Hotel Hilltop Gulmarg",
+    "pricePerNight": 7200,
+    "rating": 4.5,
+    "safetyScore": 95,
+    "notes": "Scenic mountain views and easy ski access.",
+    "category": "Mid-Range",
+    "image": "https://images.unsplash.com/photo-1445019980597-93fa8acb246c",
+    "link": "https://www.booking.com"
+  },
+  {
+    "name": "Royal Park Hotel Gulmarg",
+    "pricePerNight": 7800,
+    "rating": 4.5,
+    "safetyScore": 95,
+    "notes": "Popular among winter tourists.",
+    "category": "Mid-Range",
+    "image": "https://images.unsplash.com/photo-1445019980597-93fa8acb246c",
+    "link": "https://www.booking.com"
+  },
+  {
+    "name": "Pahalgam Retreat",
+    "pricePerNight": 7000,
+    "rating": 4.4,
+    "safetyScore": 94,
+    "notes": "Nature-focused stay in Pahalgam valley.",
+    "category": "Mid-Range",
+    "image": "https://images.unsplash.com/photo-1445019980597-93fa8acb246c",
+    "link": "https://www.booking.com"
+  },
+  {
+    "name": "Hotel Heevan Pahalgam",
+    "pricePerNight": 9500,
+    "rating": 4.6,
+    "safetyScore": 96,
+    "notes": "River-facing hotel with premium facilities.",
+    "category": "Mid-Range",
+    "image": "https://images.unsplash.com/photo-1445019980597-93fa8acb246c",
+    "link": "https://www.booking.com"
+  },
+  {
+    "name": "Lalit Grand Palace Srinagar",
+    "pricePerNight": 22000,
+    "rating": 4.8,
+    "safetyScore": 99,
+    "notes": "Historic luxury palace overlooking Dal Lake.",
+    "category": "Premium",
+    "image": "https://images.unsplash.com/photo-1578683010236-d716f9a3f461",
+    "link": "https://www.thelalit.com"
+  },
+  {
+    "name": "Mascot Houseboats",
+    "pricePerNight": 3200,
+    "rating": 4.4,
+    "safetyScore": 92,
+    "notes": "Traditional Kashmir houseboat experience.",
+    "category": "Budget",
+    "image": "https://images.unsplash.com/photo-1564501049412-61c2a3083791",
+    "link": "https://www.booking.com"
+  },
+  {
+    "name": "Hotel Asian Park",
+    "pricePerNight": 3800,
+    "rating": 4.2,
+    "safetyScore": 91,
+    "notes": "Budget stay close to Dal Lake attractions.",
+    "category": "Budget",
+    "image": "https://images.unsplash.com/photo-1564501049412-61c2a3083791",
+    "link": "https://www.booking.com"
+  },
+  {
+    "name": "Houseboat Peacock",
+    "pricePerNight": 2800,
+    "rating": 4.3,
+    "safetyScore": 91,
+    "notes": "Authentic Kashmiri hospitality on the lake.",
+    "category": "Budget",
+    "image": "https://images.unsplash.com/photo-1564501049412-61c2a3083791",
+    "link": "https://www.booking.com"
+  }
+]
