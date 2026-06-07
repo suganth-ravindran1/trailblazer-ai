@@ -36,6 +36,7 @@ const ItineraryPlanner = () => {
   const [trip, setTrip] = useState(null);
   const [loading, setLoading] = useState(true);
   const [weather, setWeather] = useState(null);
+  const [analytics, setAnalytics] = useState(null);
   const [error, setError] = useState('');
   
   // Active states
@@ -130,6 +131,39 @@ doc.save(`${trip.title}.pdf`);
   const tripData = response.data.trip;
 
   setTrip(tripData);
+
+  const hotelCost =
+  tripData.hotels?.reduce(
+    (sum, hotel) => sum + (hotel.pricePerNight || 0),
+    0
+  ) || 0;
+
+const foodCost =
+  (tripData.restaurants?.length || 0) * 500;
+
+const remainingBudget =
+  (tripData.budget || 0) - hotelCost - foodCost;
+
+const avgSafety =
+  hotels.length > 0
+    ? Math.round(
+        hotels.reduce(
+          (sum, hotel) => sum + (hotel.safetyScore || 0),
+          0
+        ) / hotels.length
+      )
+    : 90;
+
+const analyticsData = {
+  hotelCost,
+  foodCost,
+  remainingBudget,
+  avgSafety
+};
+
+setAnalytics(analyticsData);
+
+console.log("Analytics:", analyticsData);
 
   console.log("TRIP DATA:", tripData);
 console.log("INSIGHTS:", tripData.soloTravelerInsights);
@@ -282,7 +316,12 @@ setHotels(hotelData);
 
   // Check if trip contains activities
   const hasItinerary = trip && trip.itinerary && trip.itinerary.some(day => day.activities?.length > 0);
-
+  const budgetHealth =
+  analytics?.remainingBudget > trip?.budget * 0.5
+    ? "Excellent"
+    : analytics?.remainingBudget > trip?.budget * 0.2
+    ? "Moderate"
+    : "Risk";
   // loading view
   if (loading) {
     console.log("Hotels:", hotels);
@@ -310,7 +349,7 @@ setHotels(hotelData);
   }
 
   return (
-    <div className="relative min-h-screen">
+    < div className="relative min-h-screen">
       
       {/* AI GENERATING MULTI-STEP LOADER SCREEN */}
       {isGenerating && (
@@ -397,6 +436,68 @@ setHotels(hotelData);
           </button>
         </div>
       </div>
+
+      
+          
+
+      {/* ANALYTICS DASHBOARD */}
+     {analytics && (
+  <div className="grid grid-cols-2 md:grid-cols-5 gap-3 p-6">
+          <div className="glass-panel p-3 rounded-xl border border-white/5">
+            <p className="text-[10px] text-brand-muted uppercase">
+              Hotel Cost
+            </p>
+            <p className="text-lg font-bold text-slate-100">
+              ₹{analytics.hotelCost}
+            </p>
+          </div>
+
+          <div className="glass-panel p-3 rounded-xl border border-white/5">
+            <p className="text-[10px] text-brand-muted uppercase">
+              Food Cost
+            </p>
+            <p className="text-lg font-bold text-slate-100">
+              ₹{analytics.foodCost}
+            </p>
+          </div>
+
+          <div className="glass-panel p-3 rounded-xl border border-white/5">
+            <p className="text-[10px] text-brand-muted uppercase">
+              Remaining
+            </p>
+            <p className="text-lg font-bold text-green-400">
+              ₹{analytics.remainingBudget}
+            </p>
+          </div>
+
+          <div className="glass-panel p-3 rounded-xl border border-white/5">
+            <p className="text-[10px] text-brand-muted uppercase">
+              Safety
+            </p>
+            <p className="text-lg font-bold text-brand-primary">
+              {analytics.avgSafety}/100
+            </p>
+          </div>
+          <div className="glass-panel p-3 rounded-xl border border-white/5">
+  <p className="text-[10px] text-brand-muted uppercase">
+    Budget Health
+  </p>
+
+  <p
+    className={`text-lg font-bold ${
+      budgetHealth === "Excellent"
+        ? "text-green-400"
+        : budgetHealth === "Moderate"
+        ? "text-yellow-400"
+        : "text-red-400"
+    }`}
+  >
+    {budgetHealth}
+  </p>
+</div>
+        </div>
+      )}
+
 
       {/* ================= PLANNER UI WORKSPACE SPLIT CANVAS ================= */}
       {!hasItinerary ? (
