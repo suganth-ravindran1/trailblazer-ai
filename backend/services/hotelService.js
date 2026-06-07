@@ -12,6 +12,7 @@ const singapore = require("../hotels/singapore.json");
 const tokyo = require("../hotels/tokyo.json");
 const bali = require("../hotels/bali.json");
 const vietnam = require("../hotels/vietnam.json");
+const malaysia = require("../hotels/malaysia.json");
 
 const getHotels = async (city) => {
 
@@ -29,6 +30,10 @@ const getHotels = async (city) => {
   hotels = kashmir;
   break;
 
+  case "malaysia":
+case "kuala lumpur":
+  hotels = malaysia;
+  break;
 
  case "tokyo":
 case "japan":

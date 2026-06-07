@@ -7,8 +7,10 @@ import LandingPage from './pages/LandingPage';
 import Login from './pages/Login';
 import Register from './pages/Register';
 import Dashboard from './pages/Dashboard';
+import HostelFinder from "./pages/HostelFinder";
 import ItineraryPlanner from './pages/ItineraryPlanner';
 import { Loader2 } from 'lucide-react';
+
 
 // Protected Route Guard Wrapper
 const ProtectedRoute = ({ children }) => {
@@ -85,6 +87,15 @@ const AppLayout = () => {
                 </ProtectedRoute>
               }
             />
+
+            <Route
+  path="/hostels"
+  element={
+    <ProtectedRoute>
+      <HostelFinder />
+    </ProtectedRoute>
+  }
+/>
 
             {/* Fallback Catch-all Route */}
             <Route path="*" element={<Navigate to="/" replace />} />

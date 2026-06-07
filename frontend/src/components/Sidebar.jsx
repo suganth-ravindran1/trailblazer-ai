@@ -68,15 +68,12 @@ const Sidebar = ({ isCollapsed, setIsCollapsed }) => {
           {navigation.map((item) => (
             <NavLink
               key={item.name}
-              to={item.phase <= 2 ? item.to : '#'}
+              to={item.to}
               onClick={(e) => {
-                if (item.phase > 2) {
-                  e.preventDefault();
-                  alert(`"${item.name}" is scheduled for development in ${item.badge}. Currently active: Phase 2.`);
-                } else if (item.name === 'Itinerary Planner') {
-                  e.preventDefault();
-                  alert('Select a Trip from your Dashboard Cockpit to open its AI Itinerary Planner Canvas!');
-                }
+               if (item.name === 'Itinerary Planner') {
+  e.preventDefault();
+  alert('Select a Trip from your Dashboard Cockpit to open its AI Itinerary Planner Canvas!');
+}
               }}
               className={({ isActive }) =>
                 `flex items-center gap-3.5 px-4 py-3 rounded-xl text-xs font-semibold tracking-wide transition-all ${

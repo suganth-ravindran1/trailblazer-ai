@@ -1,0 +1,152 @@
+[
+{
+"name": "The Bed KLCC",
+"pricePerNight": 1800,
+"rating": 4.6,
+"safetyScore": 96,
+"notes": "Modern capsule hostel near Petronas Towers.",
+"category": "Budget",
+"image": "https://images.unsplash.com/photo-1551882547-ff40c63fe5fa",
+"link": "https://thebedklcc.com"
+},
+{
+"name": "Space Hotel Chinatown",
+"pricePerNight": 1500,
+"rating": 4.4,
+"safetyScore": 95,
+"notes": "Popular backpacker hostel in Chinatown.",
+"category": "Budget",
+"image": "https://images.unsplash.com/photo-1564501049412-61c2a3083791",
+"link": "https://spacehotel.com.my"
+},
+{
+"name": "Travel Hub Guesthouse",
+"pricePerNight": 1300,
+"rating": 4.3,
+"safetyScore": 94,
+"notes": "Budget stay with excellent transport connectivity.",
+"category": "Budget",
+"image": "https://images.unsplash.com/photo-1445019980597-93fa8acb246c",
+"link": "https://travelhubguesthouse.com"
+},
+{
+"name": "Backhome Kuala Lumpur",
+"pricePerNight": 1700,
+"rating": 4.5,
+"safetyScore": 96,
+"notes": "Award-winning hostel for solo travelers.",
+"category": "Budget",
+"image": "https://images.unsplash.com/photo-1522708323590-d24dbb6b0267",
+"link": "https://backhome.com.my"
+},
+{
+"name": "Mingle Hostel Kuala Lumpur",
+"pricePerNight": 1600,
+"rating": 4.4,
+"safetyScore": 95,
+"notes": "Historic building converted into a stylish hostel.",
+"category": "Budget",
+"image": "https://images.unsplash.com/photo-1578683010236-d716f9a3f461",
+"link": "https://minglehostels.com"
+},
+{
+"name": "Hotel Stripes Kuala Lumpur",
+"pricePerNight": 5200,
+"rating": 4.6,
+"safetyScore": 97,
+"notes": "Trendy boutique hotel with rooftop pool.",
+"category": "Mid-Range",
+"image": "https://images.unsplash.com/photo-1542314831-068cd1dbfeeb",
+"link": "https://www.marriott.com"
+},
+{
+"name": "Aloft Kuala Lumpur Sentral",
+"pricePerNight": 5800,
+"rating": 4.7,
+"safetyScore": 98,
+"notes": "Excellent choice near KL Sentral station.",
+"category": "Mid-Range",
+"image": "https://images.unsplash.com/photo-1455587734955-081b22074882",
+"link": "https://www.marriott.com"
+},
+{
+"name": "Impiana KLCC Hotel",
+"pricePerNight": 6400,
+"rating": 4.6,
+"safetyScore": 98,
+"notes": "Walking distance to KLCC attractions.",
+"category": "Mid-Range",
+"image": "https://images.unsplash.com/photo-1582719478250-c89cae4dc85b",
+"link": "https://www.impiana.com"
+},
+{
+"name": "Traders Hotel Kuala Lumpur",
+"pricePerNight": 7200,
+"rating": 4.7,
+"safetyScore": 98,
+"notes": "Famous skyline views of Petronas Towers.",
+"category": "Mid-Range",
+"image": "https://images.unsplash.com/photo-1505693416388-ac5ce068fe85",
+"link": "https://www.shangri-la.com"
+},
+{
+"name": "EQ Kuala Lumpur",
+"pricePerNight": 8500,
+"rating": 4.8,
+"safetyScore": 99,
+"notes": "Luxury experience with modern amenities.",
+"category": "Mid-Range",
+"image": "https://images.unsplash.com/photo-1568495248636-6432b97bd949",
+"link": "https://www.eqkualalumpur.com"
+},
+{
+"name": "Mandarin Oriental Kuala Lumpur",
+"pricePerNight": 12500,
+"rating": 4.9,
+"safetyScore": 100,
+"notes": "Luxury hotel beside KLCC Park.",
+"category": "Premium",
+"image": "https://images.unsplash.com/photo-1520250497591-112f2f40a3f4",
+"link": "https://www.mandarinoriental.com"
+},
+{
+"name": "Shangri-La Kuala Lumpur",
+"pricePerNight": 11800,
+"rating": 4.8,
+"safetyScore": 99,
+"notes": "Award-winning luxury hotel.",
+"category": "Premium",
+"image": "https://images.unsplash.com/photo-1512918728675-ed5a9ecdebfd",
+"link": "https://www.shangri-la.com"
+},
+{
+"name": "Grand Hyatt Kuala Lumpur",
+"pricePerNight": 13500,
+"rating": 4.9,
+"safetyScore": 100,
+"notes": "Luxury hotel with panoramic city views.",
+"category": "Premium",
+"image": "https://images.unsplash.com/photo-1566073771259-6a8506099945",
+"link": "https://www.hyatt.com"
+},
+{
+"name": "Four Seasons Kuala Lumpur",
+"pricePerNight": 16500,
+"rating": 4.9,
+"safetyScore": 100,
+"notes": "One of the most luxurious hotels in Malaysia.",
+"category": "Premium",
+"image": "https://images.unsplash.com/photo-1551882547-ff40c63fe5fa",
+"link": "https://www.fourseasons.com"
+},
+{
+"name": "The Ritz-Carlton Kuala Lumpur",
+"pricePerNight": 14500,
+"rating": 4.8,
+"safetyScore": 99,
+"notes": "Elegant luxury in Bukit Bintang.",
+"category": "Premium",
+"image": "https://images.unsplash.com/photo-1564501049412-61c2a3083791",
+"link": "https://www.ritzcarlton.com"
+}
+]
